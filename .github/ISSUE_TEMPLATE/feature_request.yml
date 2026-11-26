@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a feature
+title: "feat: "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem are we solving?
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements / Acceptance Criteria
+      description: Include functional + non-functional needs.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks / Constraints
+      description: Security, privacy, performance, etc.
+    validations:
+      required: false

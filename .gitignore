@@ -21,3 +21,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Capstone reference docs (keep local)
+GitHub_Copilot_Capstone_Project [Praveen Eruvanti].docx
+commit-message*.txt

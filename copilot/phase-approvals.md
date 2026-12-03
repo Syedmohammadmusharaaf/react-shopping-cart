@@ -15,7 +15,7 @@ does not authorize creating it.
 | 5 — Implementation                      | `batch-report.yaml`, `checkpoints/tasks-to-impl.yaml`, tests/build/lint/format evidence       | Approved             | Approved 2026-12-02; authorized Phase 6                                                            |
 | 6 — Code review                         | `design-review.md` Phase 6 findings, fixes, and validation evidence                           | Approved             | Approved 2026-12-02; authorized Phase 7                                                            |
 | 7 — Verification and Copilot enablement | Native Copilot assets, hooks, templates, runtime/E2E evidence, `runtime-validation-report.md` | Approved with waiver | User accepted manual browser E2E and waived the Playwright suite; authorized Phase 8 on 2026-12-02 |
-| 8 — PR readiness                        | Reviewed PR description, final checks, known limitations                                      | In progress          | Package complete; user confirmed `main` and authorized publication/PR                              |
+| 8 — PR readiness                        | Reviewed PR description, final checks, known limitations                                      | PR open              | PR #1 created 2026-12-03; branch `feature/checkout` → `main`                                       |
 
 ## Per-phase gate record
 
@@ -41,17 +41,17 @@ For each phase, record:
 
 - [x] PR package and target repository/branch have been reviewed.
 - [x] User explicitly authorizes creating the PR via GitHub MCP.
-- [ ] PR URL and final status are recorded after creation.
+- [x] PR URL and final status are recorded after creation.
 
-### Prepared PR package — not submitted
+### Created PR
 
-- **Proposed title:** Add local demo checkout and gated Copilot SDLC workflow
+- **Title:** Add local demo checkout and gated Copilot SDLC workflow
 - **Repository:** `Syedmohammadmusharaaf/react-shopping-cart`
 - **Source branch:** `feature/checkout` (task-owned changes have been committed
   and pushed to `origin` after explicit authorization).
 - **Base branch:** `main` (confirmed by the user).
-- **Existing PR:** GitHub MCP returned no PR for
-  `Syedmohammadmusharaaf:feature/checkout`.
+- **Status:** Open, PR #1.
+- **URL:** https://github.com/Syedmohammadmusharaaf/react-shopping-cart/pull/1
 
 **Summary:** Integrate a multi-step, demo-only checkout into the cart; enforce
 the four-card allow-list; snapshot orders before clearing the cart on approval;
@@ -77,5 +77,4 @@ back. The existing ignored capstone DOCX and pre-existing `.github/modernize/`
 workspace artifacts are not part of this package.
 
 The user explicitly authorized publishing the task-owned changes and creating
-the PR via GitHub MCP. The PR URL and final status will be recorded after
-creation.
+the PR via GitHub MCP. GitHub confirmed PR #1 is open.

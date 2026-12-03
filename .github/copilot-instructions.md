@@ -2,7 +2,7 @@
 
 ## Mission and approval gates
 
-Help deliver small, testable changes through the eight phases documented in [`copilot/phase-approvals.md`](../copilot/phase-approvals.md). Stop at the end of each phase and ask the user to approve the evidence before beginning the next phase. Phase 8 PR creation requires a separate, explicit authorization; approval to prepare a PR is not approval to create one.
+Help deliver small, testable changes through the capstone's eight phases plus the post-PR validation/merge and cleanup phases documented in [`copilot/phase-approvals.md`](../copilot/phase-approvals.md). Stop at each human gate and present evidence before proceeding. Phase 8 PR creation, Phase 9 merge, and Phase 10 cleanup each require their own explicit user approval; approval for one action never authorizes another.
 
 Use AI only where it adds value. Do not invent repository facts; inspect the code and ask when a decision changes scope or behavior.
 
@@ -30,6 +30,8 @@ Use AI only where it adds value. Do not invent repository facts; inspect the cod
 - `npm run lint` is the canonical whole-tree lint command. The existing baseline has 7 unrelated errors and 2 warnings; report it honestly and do not expand scope to fix unrelated files without approval.
 - `npm run format` is mutating. Do not use it as a check; use `npx prettier --check <files>` instead.
 - Hooks provide fast staged-file checks and pre-push tests; CI remains the source of truth.
+- Before merging a PR, verify its current base/head, CI checks, review state, merge conflicts, and local validation. A mergeable GitHub status alone is not approval. Never merge before the user explicitly approves the exact PR after reviewing the validation report.
+- Treat cleanup as a separate, post-merge change. First provide evidence-backed candidate paths and references. Delete only exact paths the user approves; do not remove untracked, ignored, generated, user-provided, or unrelated files by assumption. Use a separate cleanup branch/PR and validate it independently.
 
 ## Capstone artifacts and customizations
 

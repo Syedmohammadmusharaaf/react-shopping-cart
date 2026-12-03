@@ -5,8 +5,8 @@ material:
 
 - [Repository instructions](../.github/copilot-instructions.md) apply across
   this project.
-- [Phase prompts](../.github/prompts/) are runnable, native prompt files for
-  the eight gated SDLC phases.
+- [Phase prompts](../.github/prompts/) are runnable, native prompts for the
+  eight capstone phases plus post-PR validation/merge and cleanup.
 - [Role agents](../.github/agents/) provide Analyst, Architect, Developer, QA,
   and Release/Docs responsibilities.
 - [Native skills](../.github/skills/) contain repeatable focused playbooks.
@@ -28,5 +28,8 @@ the `.prompt.md`, `.agent.md`, and `SKILL.md` files under `.github/`.
 
 Run one phase prompt at a time. Attach the approved source artifacts and
 required evidence, review its deliverables, then obtain explicit user approval
-before invoking the next phase. Phase 8 prepares a PR package; creating the PR
-requires a separate explicit authorization after the package is reviewed.
+before invoking the next phase. Phase 8 prepares and creates the PR only after
+separate authorization. Phase 9 validates the live PR; merge is allowed only
+after required checks/reviews pass and the user explicitly approves that PR.
+Phase 10 inventories cleanup candidates first; exact file deletions require
+user approval and use a separate cleanup PR.

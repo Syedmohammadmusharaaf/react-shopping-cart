@@ -4,13 +4,11 @@ Traceability ID: `AISDLC-EPMCDMETST-73687`
 
 ## Result
 
-**Partial.** Unit/component tests, production build, startup, and three manual
-browser E2E flows passed on the approved Node 22 runtime. Whole-tree ESLint
-still fails on its documented pre-existing baseline. The repeatable Playwright
-suite/configuration was not produced because the required
-`JSTS Playwright Spec Author` child could not be invoked. Manual browser
-evidence verifies the user journeys but does not replace the planned checked-in
-Playwright tests; Phase 7 still needs a decision on that remaining gap.
+**Phase 7 approved with waiver; PR #1 is open.** Unit/component tests,
+production build, startup, and three manual browser E2E flows passed on the
+approved Node 22 runtime. Whole-tree ESLint still fails on its documented
+pre-existing baseline. The user accepted manual browser evidence and waived
+the repeatable Playwright suite for this capstone.
 
 ## Runtime-validation plan
 
@@ -50,10 +48,10 @@ No unrelated lint fixes were made.
 - `git hook run pre-commit` — PASS. Staged only
   `src/utils/checkoutValidators.test.ts` for this verification; Husky ran
   `lint-staged`, Prettier, and ESLint successfully. The file was returned to
-  its prior unstaged state afterward.
+  its prior unstaged state afterward; this was the hook-verification run.
 - `git hook run pre-push` — PASS. The configured
   `npm test -- --watchAll=false` completed with 22 suites, 51 tests, and 12
-  snapshots passing. No push was performed.
+  snapshots passing in the hook-verification run.
 
 ## Manual browser E2E evidence
 
@@ -85,4 +83,30 @@ scripts, or three runnable specs.
 evidence, explicitly waived the planned repeatable Playwright suite for this
 capstone, and approved proceeding to Phase 8 PR readiness. T019/T020 remain
 partial/incomplete; the waiver does not claim that Playwright automation was
-implemented. Creating a PR still requires separate explicit authorization.
+implemented.
+
+## Phase 9 PR validation snapshot
+
+Checked the live [PR #1](https://github.com/Syedmohammadmusharaaf/react-shopping-cart/pull/1)
+on 2026-12-03 at head `9d3c57d4a8dba7ed87d54d6e975bb0cfe8ce15d0`,
+`feature/checkout` → `main`:
+
+- GitHub PR state: open; `mergeable_state`: clean.
+- GitHub check runs: 0; commit statuses: 0.
+- Formal reviews: 0; review threads: 0.
+- Local Jest/RTL at the PR head: PASS — 22 suites, 51 tests, 12 snapshots.
+- Local production build at the PR head: PASS.
+- Whole-tree ESLint: FAIL — the existing baseline of 7 unrelated errors and
+  2 warnings remains.
+
+**Gate:** Validation is incomplete while GitHub checks/reviews are absent. No
+merge has occurred or is authorized. Recheck the live PR immediately before
+requesting explicit user approval to merge.
+
+## Phase 10 cleanup gate
+
+No source or workspace files have been removed. Inventory exact candidates and
+usage evidence first; obtain user approval for each exact deletion scope, then
+use a separate cleanup branch/PR and repeat validation. Untracked/ignored
+artifacts, user-provided documents, generated files, and unrelated
+`.github/modernize/` content are excluded by default.

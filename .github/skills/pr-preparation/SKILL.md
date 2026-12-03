@@ -15,3 +15,6 @@ description: Assemble a traceable PR package with honest evidence and rollback.
 
 Preparing a PR is distinct from creating it. Require separate explicit user
 authorization before any GitHub write that creates a PR.
+
+After creation, use the `pr-validation-merge` skill for the separate
+validation and merge gate. Do not treat PR creation approval as merge approval.

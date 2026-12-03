@@ -3,8 +3,8 @@
 Traceability ID: `AISDLC-EPMCDMETST-73687`
 
 This ledger records the evidence reviewed at each SDLC boundary. Never advance
-to the next phase without explicit user approval. Approval to prepare a PR
-does not authorize creating it.
+to the next phase without explicit user approval. PR preparation, creation,
+merge, and cleanup are separate approvals.
 
 | Phase                                   | Deliverable / evidence                                                                        | Status               | User decision                                                                                      |
 | --------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------- |
@@ -16,6 +16,8 @@ does not authorize creating it.
 | 6 — Code review                         | `design-review.md` Phase 6 findings, fixes, and validation evidence                           | Approved             | Approved 2026-12-02; authorized Phase 7                                                            |
 | 7 — Verification and Copilot enablement | Native Copilot assets, hooks, templates, runtime/E2E evidence, `runtime-validation-report.md` | Approved with waiver | User accepted manual browser E2E and waived the Playwright suite; authorized Phase 8 on 2026-12-02 |
 | 8 — PR readiness                        | Reviewed PR description, final checks, known limitations                                      | PR open              | PR #1 created 2026-12-03; branch `feature/checkout` → `main`                                       |
+| 9 — PR validation and merge             | Current GitHub checks/reviews, local tests/build/lint, explicit merge approval                | Validation blocked   | Local tests/build pass; GitHub has no checks or reviews; merge not authorized                      |
+| 10 — Post-merge cleanup                 | Evidence-backed candidate inventory, approved exact paths, separate cleanup PR                | Not started          | Cleanup scope and deletion approval pending                                                        |
 
 ## Per-phase gate record
 
@@ -78,3 +80,22 @@ workspace artifacts are not part of this package.
 
 The user explicitly authorized publishing the task-owned changes and creating
 the PR via GitHub MCP. GitHub confirmed PR #1 is open.
+
+## Phase 9 — PR validation and merge
+
+- **PR:** [#1](https://github.com/Syedmohammadmusharaaf/react-shopping-cart/pull/1), `feature/checkout` → `main`; open and reported mergeable by GitHub.
+- **Local verification at head `9d3c57d`:** Jest/RTL passed (22 suites, 51 tests, 12 snapshots); production build passed.
+- **Whole-tree ESLint:** fails on the documented existing baseline (7 errors, 2 warnings).
+- **GitHub CI/reviews:** GitHub reports 0 check runs, 0 commit statuses, 0 formal reviews, and 0 review threads. The mergeability result does not satisfy the validation gate.
+- **Decision:** Do not merge yet. Request/obtain the required checks and reviews, then present the updated validation report and obtain explicit user approval for PR #1's merge.
+
+## Phase 10 — Post-merge cleanup
+
+No cleanup has been performed. First create an inventory that names each
+candidate path, evidence it is unused, impact/removal risk, and validation
+needed. Do not delete directories or files based only on names, absence of
+recent changes, or AI guesses. Exclude untracked/ignored worktree content,
+user-provided reference documents, generated artifacts, and unrelated
+`.github/modernize/` content unless the user specifically reviews and approves
+those exact paths. Make approved cleanup in a separate branch/PR, validate it,
+and obtain a separate merge approval.

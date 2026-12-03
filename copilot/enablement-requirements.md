@@ -124,8 +124,10 @@ were exercised manually in the integrated browser and are documented in
 remains missing because the exact recording specialist was unavailable; manual
 browser evidence does not replace that planned automation. The user explicitly
 accepted the manual evidence, waived the repeatable Playwright suite for this
-capstone, and approved proceeding to Phase 8 PR readiness. That waiver does not
-authorize PR creation.
+capstone, and approved proceeding to Phase 8 PR readiness. That waiver did not
+authorize PR creation or merging; PR #1 was later created after separate
+authorization. Phases 9 and 10 add post-PR validation/merge and controlled
+cleanup gates, respectively.
 
 ## 5. Non-functional requirements
 

@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-02 | **Spec**: [requirements.md](./requirements.md)
 **Traceability ID**: `AISDLC-EPMCDMETST-73687`
-**Status**: Phases 5 through 7 are approved. The user accepted manual browser E2E evidence and explicitly waived the planned repeatable Playwright suite for this capstone. Phase 8 PR-package preparation is authorized; PR creation still requires separate explicit authorization.
+**Status**: Phases 5 through 7 are approved with the documented Playwright waiver. Phase 8 created PR #1. Phase 9 validation is blocked pending GitHub checks/reviews and explicit merge approval. Phase 10 cleanup is not started and requires a reviewed candidate list and exact-path approval.
 
 ## Summary
 
@@ -178,6 +178,34 @@ No separate `constitution.md` is present. Use the principles in `.github/copilot
 - **Tasks**:
   - [x] T023 [Plan:5.2] After explicit authorization, create the PR with GitHub MCP and record the PR URL and resulting status in `copilot/phase-approvals.md`.
     - **Completed:** PR [#1](https://github.com/Syedmohammadmusharaaf/react-shopping-cart/pull/1) is open from `feature/checkout` to `main`.
+
+### Phase 9 — Post-PR validation and merge
+
+#### Step 15: Validate the open PR
+
+- **Requirements**: REQ-012, REQ-019
+- **Description**: Re-read the live PR head/base, GitHub check runs and commit statuses, reviews/comments, mergeability, and local test/build/lint evidence. Report passing, failing, absent, and waived checks distinctly.
+- **Tasks**:
+  - [ ] T024 Validate PR #1 against the current head; rerun required local tests/build and record GitHub status/review evidence in `runtime-validation-report.md`.
+    - **Current result:** At head `9d3c57d`, Jest/RTL passed (22 suites, 51 tests, 12 snapshots) and production build passed. Whole-tree lint reports the established 7-error/2-warning baseline. GitHub reports no check runs, no commit statuses, no reviews, and no review threads. PR is open and `mergeable_state` is `clean`; validation gate remains blocked until required checks/reviews are present.
+
+#### Step 16: Human approval and merge
+
+- **Requirements**: REQ-019
+- **Description**: Present the complete PR validation report and wait for explicit user approval naming PR #1 and `main`. A previous approval to create the PR does not authorize merging it.
+- **Tasks**:
+  - [ ] T025 Obtain explicit post-validation user approval to merge PR #1. Do not merge while required CI checks or reviews are missing/failing.
+  - [ ] T026 After approval and successful required gates, merge PR #1 via GitHub MCP, then verify GitHub reports it merged and that `main` contains the merge commit. Record the merge URL/commit and final status.
+
+### Phase 10 — Post-merge cleanup
+
+#### Step 17: Inventory cleanup candidates
+
+- **Description**: Identify potentially unused code through reference/import/config/script/test searches and runtime/build evidence. Classify candidates; do not delete anything during inventory.
+- **Tasks**:
+  - [ ] T027 Produce a candidate report listing exact paths, evidence of non-use, removal risk, and validation plan. Exclude user-provided, ignored/untracked, generated, and unrelated files by default.
+  - [ ] T028 Obtain user approval for the exact deletion list before removing any file. Perform approved removals on a separate cleanup branch and PR, not directly on `main`.
+  - [ ] T029 Validate the cleanup PR, present results, obtain separate merge approval, merge only after required checks/reviews pass, and verify the resulting `main` revision.
 
 ## Project Structure
 

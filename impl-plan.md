@@ -187,7 +187,7 @@ No separate `constitution.md` is present. Use the principles in `.github/copilot
 - **Description**: Re-read the live PR head/base, GitHub check runs and commit statuses, reviews/comments, mergeability, and local test/build/lint evidence. Report passing, failing, absent, and waived checks distinctly.
 - **Tasks**:
   - [ ] T024 Validate PR #1 against the current head; rerun required local tests/build and record GitHub status/review evidence in `runtime-validation-report.md`.
-    - **Current result:** At head `9d3c57d`, Jest/RTL passed (22 suites, 51 tests, 12 snapshots) and production build passed. Whole-tree lint reports the established 7-error/2-warning baseline. GitHub reports no check runs, no commit statuses, no reviews, and no review threads. PR is open and `mergeable_state` is `clean`; validation gate remains blocked until required checks/reviews are present.
+    - **Current result:** At head `065f7a53451acbe8660dafb3d8e836540554f92b`, pre-push Jest/RTL passed (22 suites, 51 tests, 12 snapshots) and `npm run build` passed. This is a docs-only commit after implementation head `9d3c57d`. Whole-tree lint reports the established 7-error/2-warning baseline. GitHub reports 0 check runs, 0 commit statuses, 0 reviews, and 0 review threads; combined status is pending and `mergeable_state` is `unknown`. Validation remains blocked.
 
 #### Step 16: Human approval and merge
 

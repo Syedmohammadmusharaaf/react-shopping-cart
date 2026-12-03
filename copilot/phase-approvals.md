@@ -83,11 +83,12 @@ the PR via GitHub MCP. GitHub confirmed PR #1 is open.
 
 ## Phase 9 — PR validation and merge
 
-- **PR:** [#1](https://github.com/Syedmohammadmusharaaf/react-shopping-cart/pull/1), `feature/checkout` → `main`; open and reported mergeable by GitHub.
-- **Local verification at head `9d3c57d`:** Jest/RTL passed (22 suites, 51 tests, 12 snapshots); production build passed.
+- **PR:** [#1](https://github.com/Syedmohammadmusharaaf/react-shopping-cart/pull/1), `feature/checkout` → `main`; open, not merged.
+- **Current head:** `065f7a53451acbe8660dafb3d8e836540554f92b`; this docs-only commit adds the post-PR merge and cleanup gates.
+- **Local verification at current head:** pre-push Jest/RTL passed (22 suites, 51 tests, 12 snapshots); `npm run build` passed.
 - **Whole-tree ESLint:** fails on the documented existing baseline (7 errors, 2 warnings).
-- **GitHub CI/reviews:** GitHub reports 0 check runs, 0 commit statuses, 0 formal reviews, and 0 review threads. The mergeability result does not satisfy the validation gate.
-- **Decision:** Do not merge yet. Request/obtain the required checks and reviews, then present the updated validation report and obtain explicit user approval for PR #1's merge.
+- **GitHub CI/reviews:** combined status is pending with 0 commit statuses; 0 check runs, 0 formal reviews, and 0 review threads. GitHub reports mergeability as `unknown`.
+- **Decision:** Validation remains blocked. Do not merge; obtain required checks and reviews, then present the refreshed report and request explicit user approval for PR #1 to `main`.
 
 ## Phase 10 — Post-merge cleanup
 

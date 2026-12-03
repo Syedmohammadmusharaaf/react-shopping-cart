@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "generatedOnPlatform": "win32",
+  "projectType": "webapp",
+  "runtime": {
+    "kind": "node",
+    "executable": "C:\\Users\\SyedMusharaaf\\AppData\\Local\\nvm\\v22.23.1\\node.exe",
+    "expectedVersion": "v22.23.1"
+  },
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["ci"],
+      "timeoutSeconds": 600
+    }
+  ],
+  "assertions": [
+    {
+      "name": "jest-rtl-suite",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test", "--", "--watchAll=false"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 600
+    },
+    {
+      "name": "production-build",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 600
+    },
+    {
+      "name": "whole-tree-eslint",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "lint"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "checkout-home-http-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "url": "http://localhost:3000/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 180
+    }
+  ]
+}

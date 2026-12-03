@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#EPMCDMETST-73687] Complete checkout with a simulated dummy-card payment</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://jiraeu.epam.com/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <h3 class="formtitle">
+                        [EPMCDMETST-73687]&nbsp;<a href="https://jiraeu.epam.com/browse/EPMCDMETST-73687">Complete checkout with a simulated dummy-card payment</a>
+            <span class="subText">
+               Created: 24/Nov/26                   &nbsp;Updated: 24/Nov/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Status:</b></td>
+        <td width="80%">Open</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Project:</b></td>
+        <td width="80%"><a href="https://jiraeu.epam.com/secure/BrowseProject.jspa?id=79801">EPM-CDME-TEST</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Component/s:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Affects Version/s:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Fix Version/s:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Type:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Story
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Priority:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                High
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Reporter:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                            <a class="user-hover" rel="syed_musharaaf@epam.com" id="word_reporter_syed_musharaaf@epam.com" href="https://jiraeu.epam.com/secure/ViewProfile.jspa?name=syed_musharaaf%40epam.com">Syed Musharaaf</a>
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Assignee:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                    Unassigned
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolution:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Unresolved
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votes:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Labels:</b>
+        </td>
+        <td id="labels-14661608-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Smoke, regression                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Time Spent:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Original Estimate:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+        
+    
+
+
+
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Story Points:</b></td>
+                <td id="customfield_10004-14661608-value" class="value" bgcolor="#ffffff" width="80%">    6
+</td>
+            </tr>
+                                                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Acceptance Criteria:</b></td>
+                <td id="customfield_12700-14661608-value" class="value" bgcolor="#ffffff" width="80%">      <h3><a name="%C2%A0%C2%A0%C2%A01.%7B%7DStartcheckout%7B%7D"></a>     1.<b>Start checkout</b></h3>
+<ol>
+	<li>
+	<ul>
+		<li>Given the cart contains products, when the shopper selects <b>Checkout</b>, then the checkout form and order summary are shown.</li>
+		<li>The summary displays the cart’s products, quantities, and total.</li>
+		<li>Given the cart is empty, checkout cannot be started.</li>
+	</ul>
+	</li>
+	<li><b>Enter checkout details</b></li>
+</ol>
+
+
+<ul>
+	<li>
+	<ul>
+		<li>The shopper can enter contact, shipping, and dummy card details.</li>
+		<li>Required fields and invalid values are clearly identified, with actionable error messages.</li>
+		<li>The interface clearly states that this is a demo and no real payment will be charged.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p>     <b>3.Complete simulated payment</b></p>
+<ul>
+	<li>
+	<ul>
+		<li>Given valid details and an approved demo payment, when the shopper submits the order, then a confirmation with a mock order reference and order total is shown.</li>
+		<li>After successful confirmation, the cart is cleared.</li>
+		<li>Given invalid details or a declined demo payment, an error is shown, the cart remains unchanged, and the shopper can retry.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p>     <b>4.Protect payment data</b></p>
+<ul>
+	<li>
+	<ul>
+		<li>Card number, expiry, and CVV are used only for the local simulation.</li>
+		<li>Payment details are not sent to a server, persisted, or logged.</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p>     <b>5.usability</b></p>
+<ul>
+	<li>
+	<ul>
+		<li>The checkout works on mobile and desktop.</li>
+		<li>Form controls and errors are keyboard accessible and have clear labels.</li>
+	</ul>
+	</li>
+</ul>
+
+  </td>
+            </tr>
+                                                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Severity:</b></td>
+                <td id="customfield_11000-14661608-value" class="value" bgcolor="#ffffff" width="80%">    High
+</td>
+            </tr>
+                                            <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Start Date:</b></td>
+                <td id="customfield_21912-14661608-value" class="value" bgcolor="#ffffff" width="80%">          <span title="25/Nov/26"><time datetime="2026-11-25">25/Nov/26</time></span>
+    </td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Description</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p>Replace the current Checkout alert in <tt>Cart.tsx</tt> with a checkout flow in the cart drawer. The flow should collect contact and shipping details, accept clearly labeled dummy card details, show an order summary, and simulate payment locally. <b>No real payment should be processed.</b></p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Comments</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" class="grid" style="margin: 0;">
+                <tr id="comment-header-16124870"><td bgcolor="#f0f0f0">
+            Comment by  
+                                                        <a class="user-hover" rel="syed_musharaaf@epam.com" id="word_commented_syed_musharaaf@epam.com" href="https://jiraeu.epam.com/secure/ViewProfile.jspa?name=syed_musharaaf%40epam.com">Syed Musharaaf</a>
+                                        <font size="-2">
+            [
+                <font color="#336699">24/Nov/26</font>
+
+                            ]
+            </font>
+
+        </td></tr>
+        <tr id="comment-body-16124870"><td bgcolor="#ffffff">
+            <h3><a name="Outofscope"></a>Out of scope</h3>
+<ul>
+	<li>Connecting to a real payment provider.</li>
+	<li>Creating server-side orders or processing real shipping.</li>
+</ul>
+
+
+<h3><a name="Definitionofdone"></a>Definition of done</h3>
+<ul>
+	<li>Focused tests cover validation, successful payment and cart clearing, declined payment and cart preservation, and empty-cart prevention.</li>
+	<li>Project lint and build checks pass.</li>
+	<li>The README describes the checkout as a local payment simulation.</li>
+</ul>
+
+        </td></tr>
+            </table>
+Generated at Wed Nov 25 16:51:00 GMT 2026 by Syed Musharaaf using Jira 10.3.27#10030027-sha1:a34f8a824b6ca301c90653143b780adeaa123d50.
+
+</body>
+</html>

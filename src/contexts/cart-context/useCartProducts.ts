@@ -48,6 +48,11 @@ const useCartProducts = () => {
     updateCartTotal(updatedProducts);
   };
 
+  const clearCart = () => {
+    setProducts([]);
+    updateCartTotal([]);
+  };
+
   const increaseProductQuantity = (productToIncrease: ICartProduct) => {
     const updatedProducts = products.map((product: ICartProduct) => {
       return updateQuantitySafely(product, productToIncrease, +1);
@@ -70,6 +75,7 @@ const useCartProducts = () => {
     products,
     addProduct,
     removeProduct,
+    clearCart,
     increaseProductQuantity,
     decreaseProductQuantity,
   };

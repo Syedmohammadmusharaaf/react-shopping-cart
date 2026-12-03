@@ -1,0 +1,311 @@
+# Tasks-to-Implementation Traceability Checkpoint
+metadata:
+  generated: '2026-12-02'
+  source_tasks: 'impl-plan.md (inline T001-T010)'
+  last_updated: '2026-12-02'
+
+summary:
+  total_tasks: 10
+  completed_tasks: 10
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+
+tasks:
+  - task_id: 'T001'
+    description: 'Add focused allow-list, formatting, invalid-input, and outcome tests.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/domain/paymentSimulation.test.ts'
+          change_type: 'modified'
+          description: 'Tests deterministic payment outcomes.'
+        - file: 'src/utils/checkoutValidators.test.ts'
+          change_type: 'modified'
+          description: 'Tests supported-card validation.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Full Jest suite passed.'
+    upstream_trace:
+      plan_item: '1.1'
+      requirements: ['REQ-004', 'REQ-006', 'REQ-008']
+      full_trace: 'REQ-004,REQ-006,REQ-008 -> Phase-5.1.1 -> T001 -> validation and simulation tests'
+  - task_id: 'T002'
+    description: 'Implement strict card validation and deterministic simulation.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/utils/checkoutValidators.ts'
+          change_type: 'modified'
+          description: 'Enforces allow-list and approved input formatting.'
+        - file: 'src/domain/paymentSimulation.ts'
+          change_type: 'modified'
+          description: 'Returns deterministic demo outcomes.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Full Jest suite and production build passed.'
+    upstream_trace:
+      plan_item: '1.1'
+      requirements: ['REQ-004', 'REQ-006', 'REQ-008']
+      full_trace: 'REQ-004,REQ-006,REQ-008 -> Phase-5.1.1 -> T002 -> validator and simulation'
+  - task_id: 'T003'
+    description: 'Test clearCart products and total behavior.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/contexts/cart-context/__tests__/useCartProducts.test.tsx'
+          change_type: 'modified'
+          description: 'Verifies cart products and total after clearCart.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Full Jest suite passed.'
+    upstream_trace:
+      plan_item: '1.2'
+      requirements: ['REQ-001', 'REQ-007']
+      full_trace: 'REQ-001,REQ-007 -> Phase-5.1.2 -> T003 -> cart hook test'
+  - task_id: 'T004'
+    description: 'Implement and expose clearCart through cart hooks.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/contexts/cart-context/useCartProducts.ts'
+          change_type: 'modified'
+          description: 'Clears cart products and recalculates totals.'
+        - file: 'src/contexts/cart-context/useCart.ts'
+          change_type: 'modified'
+          description: 'Exposes clearCart to consumers.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Full Jest suite and production build passed.'
+    upstream_trace:
+      plan_item: '1.2'
+      requirements: ['REQ-001', 'REQ-007']
+      full_trace: 'REQ-001,REQ-007 -> Phase-5.1.2 -> T004 -> cart hooks'
+  - task_id: 'T005'
+    description: 'Test checkout entry, empty-cart prevention, lifecycle, summary, and outcomes.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/components/Cart/Cart.checkout.test.tsx'
+          change_type: 'modified'
+          description: 'Covers lifecycle, approval clearing, and decline retention.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Integration tests prove decline keeps the cart subtotal and checkout available.'
+    upstream_trace:
+      plan_item: '1.3'
+      requirements: ['REQ-001', 'REQ-002', 'REQ-005', 'REQ-007']
+      full_trace: 'REQ-001,REQ-002,REQ-005,REQ-007 -> Phase-5.1.3 -> T005 -> cart checkout tests'
+  - task_id: 'T006'
+    description: 'Integrate CheckoutFlow with cart drawer and clearCart.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/components/Cart/Cart.tsx'
+          change_type: 'modified'
+          description: 'Integrates checkout and clears cart only after approval.'
+        - file: 'src/components/App/__snapshots__/App.test.tsx.snap'
+          change_type: 'modified'
+          description: 'Updates accessible cart control snapshot.'
+        - file: 'src/components/Cart/__snapshots__/Cart.test.tsx.snap'
+          change_type: 'modified'
+          description: 'Updates accessible cart control snapshot.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Full Jest suite passed.'
+    upstream_trace:
+      plan_item: '1.3'
+      requirements: ['REQ-001', 'REQ-002', 'REQ-005', 'REQ-007']
+      full_trace: 'REQ-001,REQ-002,REQ-005,REQ-007 -> Phase-5.1.3 -> T006 -> Cart.tsx'
+  - task_id: 'T007'
+    description: 'Test validation, summary, outcomes, retry, and duplicate submission.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/components/Checkout/CheckoutFlow.test.tsx'
+          change_type: 'modified'
+          description: 'Covers validation, outcomes, privacy, and duplicate confirmation.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Two synchronous confirmation clicks result in one cart-clear callback.'
+    upstream_trace:
+      plan_item: '1.4'
+      requirements:
+        [
+          'REQ-002',
+          'REQ-003',
+          'REQ-004',
+          'REQ-005',
+          'REQ-006',
+          'REQ-009',
+          'REQ-010',
+          'REQ-011',
+        ]
+      full_trace: 'REQ-002,REQ-003,REQ-004,REQ-005,REQ-006,REQ-009,REQ-010,REQ-011 -> Phase-5.1.4 -> T007 -> CheckoutFlow tests'
+  - task_id: 'T008'
+    description: 'Implement approved validation, snapshot, accessibility, responsive layout, and guarded submission.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/components/Checkout/CheckoutFlow.tsx'
+          change_type: 'modified'
+          description: 'Implements accessible checkout steps and confirmation flow.'
+        - file: 'src/components/Checkout/style.ts'
+          change_type: 'created'
+          description: 'Adds responsive checkout styles.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Full Jest suite and production build passed.'
+    upstream_trace:
+      plan_item: '1.4'
+      requirements:
+        [
+          'REQ-002',
+          'REQ-003',
+          'REQ-004',
+          'REQ-005',
+          'REQ-006',
+          'REQ-009',
+          'REQ-010',
+          'REQ-011',
+        ]
+      full_trace: 'REQ-002,REQ-003,REQ-004,REQ-005,REQ-006,REQ-009,REQ-010,REQ-011 -> Phase-5.1.4 -> T008 -> CheckoutFlow and styles'
+  - task_id: 'T009'
+    description: 'Assert payment data is not persisted, logged, or transmitted.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'src/components/Checkout/CheckoutFlow.test.tsx'
+          change_type: 'modified'
+          description: 'Asserts no storage writes, fetch calls, or payment-data console output.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Privacy assertions pass.'
+    upstream_trace:
+      plan_item: '1.5'
+      requirements: ['REQ-008']
+      full_trace: 'REQ-008 -> Phase-5.1.5 -> T009 -> checkout privacy assertions'
+  - task_id: 'T010'
+    description: 'Document checkout, demo cards, privacy, and local validation.'
+    status: 'completed'
+    implementation:
+      files_changed:
+        - file: 'README.md'
+          change_type: 'modified'
+          description: 'Documents checkout usage and demo-only limitations.'
+    verification:
+      build_passed: true
+      test_results:
+        command: 'npm test -- --watchAll=false'
+        passed: 51
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: 'Documentation matches the implemented behavior.'
+    upstream_trace:
+      plan_item: '1.6'
+      requirements: ['REQ-012']
+      full_trace: 'REQ-012 -> Phase-5.1.6 -> T010 -> README.md'
+
+pending_tasks: []
+untracked_changes: []
+traceability_chain:
+  - chain_id: 'TRACE-001'
+    requirement: 'REQ-004, REQ-006'
+    plan_phase: 'Phase-5'
+    plan_item: '1.1'
+    tasks: ['T001', 'T002']
+    files:
+      - 'src/domain/paymentSimulation.ts'
+      - 'src/domain/paymentSimulation.test.ts'
+      - 'src/utils/checkoutValidators.ts'
+      - 'src/utils/checkoutValidators.test.ts'
+    status: 'complete'
+  - chain_id: 'TRACE-002'
+    requirement: 'REQ-001, REQ-007'
+    plan_phase: 'Phase-5'
+    plan_item: '1.2'
+    tasks: ['T003', 'T004']
+    files:
+      - 'src/contexts/cart-context/useCart.ts'
+      - 'src/contexts/cart-context/useCartProducts.ts'
+    status: 'complete'
+  - chain_id: 'TRACE-003'
+    requirement: 'REQ-001, REQ-002, REQ-005, REQ-007'
+    plan_phase: 'Phase-5'
+    plan_item: '1.3'
+    tasks: ['T005', 'T006']
+    files:
+      - 'src/components/Cart/Cart.tsx'
+      - 'src/components/Cart/Cart.checkout.test.tsx'
+    status: 'complete'
+  - chain_id: 'TRACE-004'
+    requirement: 'REQ-008'
+    plan_phase: 'Phase-5'
+    plan_item: '1.5'
+    tasks: ['T009']
+    files:
+      - 'src/components/Checkout/CheckoutFlow.test.tsx'
+    status: 'complete'
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - 'Phase 5 is implementation-complete but its user approval gate is still pending.'
+    - 'Repository-wide lint has a pre-existing baseline of 7 unrelated errors and 2 warnings.'
+  blocking_issues: []

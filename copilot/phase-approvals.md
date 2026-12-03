@@ -15,7 +15,7 @@ does not authorize creating it.
 | 5 — Implementation                      | `batch-report.yaml`, `checkpoints/tasks-to-impl.yaml`, tests/build/lint/format evidence       | Approved             | Approved 2026-12-02; authorized Phase 6                                                            |
 | 6 — Code review                         | `design-review.md` Phase 6 findings, fixes, and validation evidence                           | Approved             | Approved 2026-12-02; authorized Phase 7                                                            |
 | 7 — Verification and Copilot enablement | Native Copilot assets, hooks, templates, runtime/E2E evidence, `runtime-validation-report.md` | Approved with waiver | User accepted manual browser E2E and waived the Playwright suite; authorized Phase 8 on 2026-12-02 |
-| 8 — PR readiness                        | Reviewed PR description, final checks, known limitations                                      | In progress          | PR-package preparation only; creating the PR is not authorized                                     |
+| 8 — PR readiness                        | Reviewed PR description, final checks, known limitations                                      | In progress          | Package complete; user confirmed `main` and authorized publication/PR                              |
 
 ## Per-phase gate record
 
@@ -39,18 +39,17 @@ For each phase, record:
 
 ## Phase 8 separate PR authorization
 
-- [ ] PR package and target repository/branch have been reviewed.
-- [ ] User explicitly authorizes creating the PR via GitHub MCP.
+- [x] PR package and target repository/branch have been reviewed.
+- [x] User explicitly authorizes creating the PR via GitHub MCP.
 - [ ] PR URL and final status are recorded after creation.
 
 ### Prepared PR package — not submitted
 
 - **Proposed title:** Add local demo checkout and gated Copilot SDLC workflow
 - **Repository:** `Syedmohammadmusharaaf/react-shopping-cart`
-- **Source branch:** `feature/checkout` (present on `origin`; current remote head
-  is `e4dc286`). Local changes are not committed or pushed.
-- **Proposed base:** `main` (branch exists; default-branch status is not exposed
-  by the available repository metadata, so confirm before creation).
+- **Source branch:** `feature/checkout` (task-owned changes have been committed
+  and pushed to `origin` after explicit authorization).
+- **Base branch:** `main` (confirmed by the user).
 - **Existing PR:** GitHub MCP returned no PR for
   `Syedmohammadmusharaaf:feature/checkout`.
 
@@ -74,11 +73,9 @@ the project/CI target. Existing unrelated whole-tree lint findings remain.
 
 **Rollout / rollback:** No backend, database, or data migration is involved.
 Deploy through the existing frontend pipeline; revert the PR changes to roll
-back. Before PR creation, explicitly confirm the base branch and authorize
-publishing the local changes and creating the PR. The existing ignored
-capstone DOCX and pre-existing `.github/modernize/` workspace artifacts are not
-part of this package.
+back. The existing ignored capstone DOCX and pre-existing `.github/modernize/`
+workspace artifacts are not part of this package.
 
-Phase 8 PR-package preparation is authorized. No PR has been created; creating
-one via GitHub MCP remains unauthorized until the user explicitly approves
-that separate action.
+The user explicitly authorized publishing the task-owned changes and creating
+the PR via GitHub MCP. The PR URL and final status will be recorded after
+creation.

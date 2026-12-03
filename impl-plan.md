@@ -167,8 +167,8 @@ No separate `constitution.md` is present. Use the principles in `.github/copilot
 - **Design inputs**: Approved implementation, review findings, and [runtime-validation-report.md](./runtime-validation-report.md).
 - **Description**: Assemble the PR summary, requirements mapping, test evidence, risks, rollout/rollback notes, and known baseline limitations. Confirm branch/repository and all target details before using GitHub MCP.
 - **Tasks**:
-  - [ ] T022 [Plan:5.1] Complete the PR template and verify the feature branch, diff, test evidence, documentation, and known limitations; do not create the PR yet.
-    - **Partial:** PR title/body and evidence are prepared in `copilot/phase-approvals.md`. The local branch is `feature/checkout` and exists on `origin`; the proposed base is `main`, but the repository default was not confirmed through the available metadata. Changes remain local and uncommitted. Confirm the base branch and separately authorize publishing changes and creating the PR before proceeding.
+  - [x] T022 [Plan:5.1] Complete the PR template and verify the feature branch, diff, test evidence, documentation, and known limitations; do not create the PR yet.
+    - **Completed:** PR title/body and evidence are recorded in `copilot/phase-approvals.md`. The user confirmed `main` as the base branch. Task-owned changes were committed and pushed to `feature/checkout` after explicit authorization; pre-existing local artifacts were excluded.
 
 #### Step 14 (Plan item 5.2): Create the PR only after separate authorization
 

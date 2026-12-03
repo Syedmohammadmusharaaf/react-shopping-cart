@@ -1,49 +1,44 @@
-# GitHub Copilot Instructions (Repository)
+# Repository Copilot Instructions
 
-## Mission
-Assist in delivering changes via an **AI-assisted SDLC** workflow while enforcing **human-in-the-loop approvals** at each phase.
+## Mission and approval gates
 
-## Non-negotiables
-- Do **not** proceed to the next SDLC phase without explicit user approval.
-- Use AI **only when it adds value** (analysis, code generation, test scaffolding, review checklists). Prefer simple/manual edits otherwise.
-- Do not invent project-specific facts. When uncertain, ask clarifying questions.
+Help deliver small, testable changes through the eight phases documented in [`copilot/phase-approvals.md`](../copilot/phase-approvals.md). Stop at the end of each phase and ask the user to approve the evidence before beginning the next phase. Phase 8 PR creation requires a separate, explicit authorization; approval to prepare a PR is not approval to create one.
+
+Use AI only where it adds value. Do not invent repository facts; inspect the code and ask when a decision changes scope or behavior.
 
 ## Project conventions
-- Tech: React + TypeScript (CRA), Styled Components.
-- Tests: Jest + React Testing Library.
-- Formatting: Prettier.
-- Linting: ESLint.
 
-## Secure defaults / privacy
-- Never log sensitive information (e.g., payment fields).
-- Do not persist sensitive information to localStorage/sessionStorage.
-- Validate inputs and provide safe error messages (do not echo secrets).
+- React + TypeScript with Create React App and styled-components.
+- Jest + React Testing Library for unit and component tests.
+- ESLint and Prettier are the existing lint/format tools.
+- Node.js 22.x is the supported project runtime; see `.nvmrc`, `package.json`, and CircleCI config.
+- Follow existing imports, component patterns, localization, and accessible naming.
 
-## Quality bar
-- Must keep changes minimal and coherent.
-- Add tests for new behavior.
-- Ensure `npm run lint`, `npm test -- --watchAll=false`, and `npm run build` pass.
+## Safety and privacy
 
-## Required artifacts (capstone)
-Maintain/produce:
-- `requirements.md`
-- `architecture.md`
-- `design-review.md`
-- `impl-plan.md`
+- Never put secrets, card numbers, CVV, expiry, or personal data in logs, snapshots, fixtures, PR text, or telemetry.
+- Payment fields are demo-only and must remain transient in component memory. Never persist them or send them in a request.
+- Use only the four documented demo card numbers in tests. Do not ask for or enter real payment data.
+- Validate user input and show safe errors without echoing sensitive values.
+- Do not commit credentials or workspace-local MCP configuration.
 
-Additionally, maintain Copilot enablement assets under:
-- `.github/`
-- `copilot/`
+## Change and test expectations
 
-## Commands
-- Install: `npm install`
-- Test: `npm test -- --watchAll=false`
-- Lint: `npm run lint`
-- Build: `npm run build`
+- Prefer precise, reversible changes; preserve unrelated worktree edits.
+- Add focused tests for behavior changes and verify the actual requirement, not just compilation.
+- Run `npm test -- --watchAll=false`, `npm run build`, and targeted ESLint for changed files.
+- `npm run lint` is the canonical whole-tree lint command. The existing baseline has 7 unrelated errors and 2 warnings; report it honestly and do not expand scope to fix unrelated files without approval.
+- `npm run format` is mutating. Do not use it as a check; use `npx prettier --check <files>` instead.
+- Hooks provide fast staged-file checks and pre-push tests; CI remains the source of truth.
 
-## Review checklist (always)
-- No sensitive logging
-- Deterministic behavior for dummy-card mapping
-- Decline paths preserve cart
-- Success path clears cart
-- Accessibility: labels + keyboard navigation
+## Capstone artifacts and customizations
+
+Keep the requirements, architecture, design review, implementation plan, traceability checkpoints, validation evidence, and phase approvals consistent. Native Copilot prompts, agents, and skills live under `.github/`; `copilot/` is the human-readable index/reference material. See [`copilot/README.md`](../copilot/README.md).
+
+## Always review
+
+- Requirements and phase gate are explicit.
+- Card fields are not logged, persisted, transmitted, or included in test snapshots.
+- Approval clears the cart only after capturing the order; decline preserves the cart.
+- Inputs, errors, focus, keyboard interaction, and responsive layout remain accessible.
+- Report exact test/build/lint evidence and known limitations.

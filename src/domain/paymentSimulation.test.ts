@@ -34,4 +34,9 @@ describe('simulatePayment', () => {
       status: 'approved',
     });
   });
+
+  it('does not approve unsupported cards or non-space formatting', () => {
+    expect(simulatePayment('4111111111111111').status).toBe('declined');
+    expect(simulatePayment('4242-4242-4242-4242').status).toBe('declined');
+  });
 });

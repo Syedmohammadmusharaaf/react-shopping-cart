@@ -1,15 +1,20 @@
-# MCP (Model Context Protocol) — Integration Guidance (Generic)
+# GitHub MCP guidance
 
-This repo includes AI SDLC assets under `copilot/`. If you use MCP-enabled tooling, recommended MCP server categories are:
+The workspace provides GitHub MCP capabilities for repository and PR operations.
+That configuration is workspace/environment-owned; do not copy it into this
+project or commit tokens, endpoints, or other credentials.
 
-- **Repo context**: file tree, search, file read/write tools
-- **Build/Test**: run `npm test`, `npm run lint`, `npm run build`
-- **VCS/PR**: branch creation, commit, PR creation
+## Safe workflow
 
-## Principles
-- Prefer least-privilege access (read-only for analysis, write for implementation).
-- Do not expose secrets to the model.
-- Log hygiene: do not forward sensitive logs.
+1. Use read-only repository tools for discovery and review.
+2. Before any write, confirm the repository, base branch, working branch, and
+   final diff with the user.
+3. Use GitHub MCP to create a PR only after the user separately and explicitly
+   authorizes PR creation in Phase 8. Phase approval or PR preparation is not
+   that authorization.
+4. Report the resulting PR URL and status. Do not merge unless separately
+   requested and authorized.
+5. Never send payment fields, personal data, secrets, or sensitive logs to MCP.
 
-## Wiring
-Actual MCP configuration depends on your environment. Keep MCP server definitions in your secure local/dev environment (not committed), and document only the required capabilities.
+The checkout application does not use MCP at runtime; MCP is only for the
+development/release workflow.

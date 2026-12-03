@@ -21,6 +21,7 @@ This simple shopping cart prototype shows how React with Typescript, React hooks
 - Add and remove products from the floating cart using Context Api
 - Filter products by available sizes using Context Api
 - Responsive design
+- Multi-step checkout with local-only simulated payment outcomes
 
 <!--
 ## Getting started
@@ -30,25 +31,39 @@ Try playing with the code on CodeSandbox :)
 [![Edit app](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/74rykw70qq)
  -->
 
+### Checkout demo
+
+The checkout is a demonstration only. It does not contact a payment provider, send card data to a server, or store payment details in browser storage. Expiry and CVV values are format-validated only.
+
+Use one of these supported dummy card numbers to exercise the flow:
+
+| Dummy card number  | Result                       |
+| ------------------ | ---------------------------- |
+| `4242424242424242` | Approved                     |
+| `4000000000000002` | Declined                     |
+| `4000000000009995` | Declined: insufficient funds |
+| `4000000000000069` | Declined: expired card       |
+
+Other card numbers are rejected before the payment simulation runs. Do not enter real payment details.
+
 ## Build/Run
 
 #### Requirements
 
-- Node.js
+- Node.js 22.x
 - NPM
 
-```javascript
-
-/* First, Install the needed packages */
-npm install
-
-/* Then start the React app */
+```sh
+npm ci
 npm start
-
-/* To run the tests */
-npm run test
-
+npm test -- --watchAll=false
+npm run build
+npm run lint
 ```
+
+`npm run lint` is the canonical whole-tree lint command. The current repository
+baseline includes unrelated lint failures documented in `impl-plan.md`; changed
+files are also checked separately during the workflow.
 
 ### Copyright and license
 

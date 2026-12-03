@@ -11,6 +11,13 @@
 # production
 /build
 
+# Local runtime-validation packages and generated results
+.tsupgrader/runtime-validation/node_modules/
+.tsupgrader/runtime-validation/recording-requests/
+.tsupgrader/runtime-validation/playwright-report/
+.tsupgrader/runtime-validation/test-results/
+.tsupgrader/runtime-validation/standalone-result.json
+
 # misc
 .DS_Store
 .env.local

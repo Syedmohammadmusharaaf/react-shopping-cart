@@ -1,0 +1,245 @@
+# Plan-to-Tasks Traceability Checkpoint
+metadata:
+  generated: '2026-12-02'
+  source_plan: 'impl-plan.md'
+  target_tasks: 'impl-plan.md (inline Task IDs T001-T023)'
+
+summary:
+  total_plan_items: 17
+  covered_plan_items: 17
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 23
+  orphan_tasks: 0
+
+phases:
+  - phase_id: 'Phase-5'
+    phase_name: 'Implementation'
+    items:
+      - item_id: '1.1'
+        description: 'Strict demo-card validation and deterministic simulation'
+        tasks:
+          - task_id: 'T001'
+            description: 'Add allow-list, formatting, invalid-input, and outcome tests.'
+          - task_id: 'T002'
+            description: 'Implement strict card validation and deterministic simulation.'
+        notes: ''
+      - item_id: '1.2'
+        description: 'Cart clearing API'
+        tasks:
+          - task_id: 'T003'
+            description: 'Test clearCart products and total behavior.'
+          - task_id: 'T004'
+            description: 'Implement and expose clearCart through cart hooks.'
+        notes: ''
+      - item_id: '1.3'
+        description: 'Cart-drawer checkout lifecycle'
+        tasks:
+          - task_id: 'T005'
+            description: 'Test entry, empty-cart prevention, lifecycle, summary, and outcomes.'
+          - task_id: 'T006'
+            description: 'Integrate CheckoutFlow with cart drawer and clearCart.'
+        notes: ''
+      - item_id: '1.4'
+        description: 'Validation, review summary, and accessible checkout UX'
+        tasks:
+          - task_id: 'T007'
+            description: 'Test step validation, summary, outcomes, retry, and duplicate submission.'
+          - task_id: 'T008'
+            description: 'Implement approved validation, snapshot, accessibility, responsive layout, and guarded submission.'
+        notes: ''
+      - item_id: '1.5'
+        description: 'Cross-step integration and privacy test coverage'
+        tasks:
+          - task_id: 'T005'
+            description: 'Test integrated cart and checkout behavior.'
+          - task_id: 'T007'
+            description: 'Test checkout outcomes and duplicate submission behavior.'
+          - task_id: 'T009'
+            description: 'Assert payment data is not persisted, logged, or transmitted.'
+        notes: ''
+      - item_id: '1.6'
+        description: 'User-facing documentation'
+        tasks:
+          - task_id: 'T010'
+            description: 'Document checkout, demo cards, privacy, and local validation.'
+        notes: ''
+  - phase_id: 'Phase-6'
+    phase_name: 'Code review and remediation'
+    items:
+      - item_id: '3.1'
+        description: 'Independent review and scoped fixes'
+        tasks:
+          - task_id: 'T011'
+            description: 'Review the checkout diff and record evidence-based findings.'
+        notes: ''
+      - item_id: '3.2'
+        description: 'Remediate accepted review findings'
+        tasks:
+          - task_id: 'T012'
+            description: 'Fix accepted in-scope review findings and rerun focused tests.'
+        notes: ''
+  - phase_id: 'Phase-7'
+    phase_name: 'Verification and Copilot SDLC enablement'
+    items:
+      - item_id: '2.1'
+        description: 'Phase instructions and human approval ledger'
+        tasks:
+          - task_id: 'T013'
+            description: 'Update Copilot instructions and create the approval ledger.'
+        notes: ''
+      - item_id: '2.2'
+        description: 'Native Copilot prompts'
+        tasks:
+          - task_id: 'T014'
+            description: 'Create eight portable phase prompts.'
+        notes: ''
+      - item_id: '2.3'
+        description: 'Native Copilot agents and skills'
+        tasks:
+          - task_id: 'T015'
+            description: 'Create five native Copilot role agents.'
+          - task_id: 'T016'
+            description: 'Create five native Copilot playbooks.'
+        notes: ''
+      - item_id: '2.4'
+        description: 'H1 hook implementation'
+        tasks:
+          - task_id: 'T017'
+            description: 'Configure staged-file pre-commit checks and pre-push tests.'
+        notes: ''
+      - item_id: '2.5'
+        description: 'GitHub templates, asset usage, and MCP guidance'
+        tasks:
+          - task_id: 'T018'
+            description: 'Verify/update GitHub templates and document safe MCP PR usage.'
+        notes: ''
+      - item_id: '4.1'
+        description: 'Browser E2E and runtime/CI compatibility'
+        tasks:
+          - task_id: 'T019'
+            description: 'Add Playwright journeys and align the approved Node/CI runtime.'
+        notes: ''
+      - item_id: '4.2'
+        description: 'Run verification and capture evidence'
+        tasks:
+          - task_id: 'T020'
+            description: 'Run Jest/RTL, Playwright, build, and changed-file lint with exact evidence.'
+          - task_id: 'T021'
+            description: 'Verify hooks and document any baseline limitation.'
+        notes: ''
+  - phase_id: 'Phase-8'
+    phase_name: 'Pull request readiness'
+    items:
+      - item_id: '5.1'
+        description: 'Prepare the PR package'
+        tasks:
+          - task_id: 'T022'
+            description: 'Complete PR evidence and verify branch, diff, and known limitations.'
+        notes: ''
+      - item_id: '5.2'
+        description: 'Create the PR only after separate authorization'
+        tasks:
+          - task_id: 'T023'
+            description: 'Create the PR via GitHub MCP only after explicit user authorization.'
+        notes: ''
+
+missing_plan_items: []
+orphan_tasks: []
+
+upstream_trace:
+  - plan_item: '1.1'
+    source_requirements: ['REQ-004', 'REQ-006', 'REQ-008']
+    tasks: ['T001', 'T002']
+    full_trace: 'REQ-004,REQ-006,REQ-008 -> Phase-5.1.1 -> T001,T002'
+  - plan_item: '1.2'
+    source_requirements: ['REQ-001', 'REQ-007']
+    tasks: ['T003', 'T004']
+    full_trace: 'REQ-001,REQ-007 -> Phase-5.1.2 -> T003,T004'
+  - plan_item: '1.3'
+    source_requirements: ['REQ-001', 'REQ-002', 'REQ-005', 'REQ-007']
+    tasks: ['T005', 'T006']
+    full_trace: 'REQ-001,REQ-002,REQ-005,REQ-007 -> Phase-5.1.3 -> T005,T006'
+  - plan_item: '1.4'
+    source_requirements:
+      [
+        'REQ-002',
+        'REQ-003',
+        'REQ-004',
+        'REQ-005',
+        'REQ-009',
+        'REQ-010',
+        'REQ-011',
+      ]
+    tasks: ['T007', 'T008']
+    full_trace: 'REQ-002,REQ-003,REQ-004,REQ-005,REQ-009,REQ-010,REQ-011 -> Phase-5.1.4 -> T007,T008'
+  - plan_item: '1.5'
+    source_requirements:
+      [
+        'REQ-001',
+        'REQ-002',
+        'REQ-004',
+        'REQ-005',
+        'REQ-006',
+        'REQ-007',
+        'REQ-008',
+        'REQ-011',
+      ]
+    tasks: ['T005', 'T007', 'T009']
+    full_trace: 'REQ-001,REQ-002,REQ-004,REQ-005,REQ-006,REQ-007,REQ-008,REQ-011 -> Phase-5.1.5 -> T005,T007,T009'
+  - plan_item: '1.6'
+    source_requirements: ['REQ-012']
+    tasks: ['T010']
+    full_trace: 'REQ-012 -> Phase-5.1.6 -> T010'
+  - plan_item: '3.1'
+    source_requirements:
+      ['REQ-004', 'REQ-008', 'REQ-009', 'REQ-011', 'REQ-013', 'REQ-014']
+    tasks: ['T011']
+    full_trace: 'REQ-004,REQ-008,REQ-009,REQ-011,REQ-013,REQ-014 -> Phase-6.3.1 -> T011'
+  - plan_item: '3.2'
+    source_requirements: ['REQ-011']
+    tasks: ['T012']
+    full_trace: 'REQ-011 -> Phase-6.3.2 -> T012'
+  - plan_item: '2.1'
+    source_requirements: ['REQ-013', 'REQ-014']
+    tasks: ['T013']
+    full_trace: 'REQ-013,REQ-014 -> Phase-7.2.1 -> T013'
+  - plan_item: '2.2'
+    source_requirements: ['REQ-013', 'REQ-014']
+    tasks: ['T014']
+    full_trace: 'REQ-013,REQ-014 -> Phase-7.2.2 -> T014'
+  - plan_item: '2.3'
+    source_requirements: ['REQ-013']
+    tasks: ['T015', 'T016']
+    full_trace: 'REQ-013 -> Phase-7.2.3 -> T015,T016'
+  - plan_item: '2.4'
+    source_requirements: ['REQ-015']
+    tasks: ['T017']
+    full_trace: 'REQ-015 -> Phase-7.2.4 -> T017'
+  - plan_item: '2.5'
+    source_requirements: ['REQ-016', 'REQ-017']
+    tasks: ['T018']
+    full_trace: 'REQ-016,REQ-017 -> Phase-7.2.5 -> T018'
+  - plan_item: '4.1'
+    source_requirements: ['REQ-009', 'REQ-010', 'REQ-012', 'REQ-015', 'REQ-018']
+    tasks: ['T019']
+    full_trace: 'REQ-009,REQ-010,REQ-012,REQ-015,REQ-018 -> Phase-7.4.1 -> T019'
+  - plan_item: '4.2'
+    source_requirements: ['REQ-008', 'REQ-011', 'REQ-012', 'REQ-015', 'REQ-018']
+    tasks: ['T020', 'T021']
+    full_trace: 'REQ-008,REQ-011,REQ-012,REQ-015,REQ-018 -> Phase-7.4.2 -> T020,T021'
+  - plan_item: '5.1'
+    source_requirements: ['REQ-012', 'REQ-016', 'REQ-019']
+    tasks: ['T022']
+    full_trace: 'REQ-012,REQ-016,REQ-019 -> Phase-8.5.1 -> T022'
+  - plan_item: '5.2'
+    source_requirements: ['REQ-014', 'REQ-017', 'REQ-019']
+    tasks: ['T023']
+    full_trace: 'REQ-014,REQ-017,REQ-019 -> Phase-8.5.2 -> T023'
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - 'Node 22/Playwright alignment was approved by the user on 2026-12-02.'
+    - 'Repository-wide lint baseline remains a documented pre-existing limitation.'

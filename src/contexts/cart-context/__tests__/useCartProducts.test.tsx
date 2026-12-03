@@ -152,5 +152,28 @@ describe('[contexts] - cart-context', () => {
         expect(mockUpdateCartTotal).toHaveBeenNthCalledWith(1, products);
       });
     });
+
+    describe('clearCart', () => {
+      afterEach(() => {
+        resetMocks();
+      });
+
+      test('should clear products and update the total with an empty cart', () => {
+        setupMockUseContext([mockCartProducts[0]]);
+
+        const mockUpdateCartTotal = jest.fn();
+        useCartTotalModule.default = jest.fn().mockImplementation(() => ({
+          total: {},
+          updateCartTotal: mockUpdateCartTotal,
+        }));
+
+        const { result } = renderHook(() => useCartProducts(), { wrapper });
+
+        result.current.clearCart();
+
+        expect(products).toEqual([]);
+        expect(mockUpdateCartTotal).toHaveBeenCalledWith([]);
+      });
+    });
   });
 });

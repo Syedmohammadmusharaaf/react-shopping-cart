@@ -5,13 +5,23 @@ export const isValidEmail = (email: string): boolean => {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 };
 
-export const normalizeDigits = (value: string): string =>
-  value.replace(/\D+/g, '');
+const supportedDemoCardNumbers = new Set([
+  '4242424242424242',
+  '4000000000000002',
+  '4000000000009995',
+  '4000000000000069',
+]);
+
+export const normalizeCardNumber = (value: string): string | null => {
+  if (!/^[0-9 ]+$/.test(value)) return null;
+
+  const digits = value.replace(/ /g, '');
+  return digits.length === 16 ? digits : null;
+};
 
 export const isValidCardNumber = (cardNumber: string): boolean => {
-  const digits = normalizeDigits(cardNumber);
-  // Dummy cards are 16 digits.
-  return digits.length === 16;
+  const normalized = normalizeCardNumber(cardNumber);
+  return normalized !== null && supportedDemoCardNumbers.has(normalized);
 };
 
 export type ExpiryValidation =
@@ -54,6 +64,5 @@ export const parseAndValidateExpiry = (expiryRaw: string): ExpiryValidation => {
 };
 
 export const isValidCvv = (cvv: string): boolean => {
-  const digits = normalizeDigits(cvv);
-  return digits.length === 3 || digits.length === 4;
+  return /^\d{3,4}$/.test(cvv);
 };

@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ICartProduct, ICartTotal } from 'models';
 import {
-  simulatePayment,
   PaymentSimulationResult,
+  simulatePayment,
 } from 'domain/paymentSimulation';
 import {
   isNonEmpty,
@@ -11,6 +11,9 @@ import {
   isValidEmail,
   parseAndValidateExpiry,
 } from 'utils/checkoutValidators';
+import formatPrice from 'utils/formatPrice';
+
+import * as S from './style';
 
 export type CheckoutStep = 'contact' | 'payment' | 'review' | 'result';
 
@@ -30,10 +33,15 @@ export interface PaymentDetails {
   cvv: string;
 }
 
+interface OrderSnapshot {
+  products: ICartProduct[];
+  total: ICartTotal;
+}
+
 export type CheckoutResultState =
   | { status: 'idle' }
-  | { status: 'approved'; orderRef: string }
-  | { status: 'declined'; message: string };
+  | { status: 'approved'; orderRef: string; order: OrderSnapshot }
+  | { status: 'declined'; message: string; order: OrderSnapshot };
 
 const initialContactShipping: ContactShippingDetails = {
   email: '',
@@ -61,24 +69,102 @@ interface CheckoutFlowProps {
   products: ICartProduct[];
   total: ICartTotal;
   onApprovedClearCart(): void;
+  onCancel(): void;
 }
+
+interface InputFieldProps {
+  id: string;
+  label: string;
+  value: string;
+  error?: string;
+  type?: 'email' | 'text';
+  inputMode?: 'numeric' | 'email';
+  autoComplete?: string;
+  maxLength?: number;
+  onChange(value: string): void;
+  onBlur(): void;
+}
+
+const InputField = ({
+  id,
+  label,
+  value,
+  error,
+  type = 'text',
+  inputMode,
+  autoComplete,
+  maxLength,
+  onChange,
+  onBlur,
+}: InputFieldProps) => (
+  <S.Field>
+    <S.Label htmlFor={id}>{label}</S.Label>
+    <S.Input
+      id={id}
+      name={id}
+      type={type}
+      value={value}
+      inputMode={inputMode}
+      autoComplete={autoComplete}
+      maxLength={maxLength}
+      required
+      aria-invalid={Boolean(error)}
+      aria-describedby={error ? `${id}-error` : undefined}
+      onBlur={onBlur}
+      onChange={(event) => onChange(event.target.value)}
+    />
+    {error ? (
+      <S.ErrorMessage id={`${id}-error`} role="alert">
+        {error}
+      </S.ErrorMessage>
+    ) : null}
+  </S.Field>
+);
+
+interface OrderSummaryProps {
+  products: ICartProduct[];
+  total: ICartTotal;
+}
+
+const OrderSummary = ({ products, total }: OrderSummaryProps) => (
+  <S.Summary aria-label="Order summary">
+    <S.SummaryHeading>Order summary</S.SummaryHeading>
+    {products.length ? (
+      <S.SummaryList>
+        {products.map((product) => (
+          <li key={product.id}>
+            {product.title} x {product.quantity}
+          </li>
+        ))}
+      </S.SummaryList>
+    ) : (
+      <p>Your cart is empty.</p>
+    )}
+    <S.SummaryTotal>
+      Total: {total.currencyFormat}{' '}
+      {formatPrice(total.totalPrice, total.currencyId)}
+    </S.SummaryTotal>
+  </S.Summary>
+);
 
 const CheckoutFlow = ({
   products,
   total,
   onApprovedClearCart,
+  onCancel,
 }: CheckoutFlowProps) => {
   const [step, setStep] = useState<CheckoutStep>('contact');
   const [contactShipping, setContactShipping] =
     useState<ContactShippingDetails>(initialContactShipping);
   const [payment, setPayment] = useState<PaymentDetails>(initialPayment);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [result, setResult] = useState<CheckoutResultState>({ status: 'idle' });
-
-  const currencyLabel = useMemo(
-    () => `${total.currencyFormat} ${total.totalPrice}`,
-    [total.currencyFormat, total.totalPrice]
+  const [hasAttemptedContact, setHasAttemptedContact] = useState(false);
+  const [hasAttemptedPayment, setHasAttemptedPayment] = useState(false);
+  const [touchedFields, setTouchedFields] = useState<Record<string, boolean>>(
+    {}
   );
+  const [result, setResult] = useState<CheckoutResultState>({ status: 'idle' });
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const submitLock = useRef(false);
 
   const contactErrors = useMemo(() => {
     const errors: Record<string, string> = {};
@@ -104,7 +190,7 @@ const CheckoutFlow = ({
     const errors: Record<string, string> = {};
 
     if (!isValidCardNumber(payment.cardNumber))
-      errors.cardNumber = 'Card number must be 16 digits';
+      errors.cardNumber = 'Use one of the four supported demo card numbers';
 
     const expiryValidation = parseAndValidateExpiry(payment.expiry);
     if (!expiryValidation.valid) errors.expiry = expiryValidation.message;
@@ -114,233 +200,291 @@ const CheckoutFlow = ({
     return errors;
   }, [payment.cardNumber, payment.cvv, payment.expiry]);
 
-  const canProceedContact = Object.keys(contactErrors).length === 0;
-  const canProceedPayment = Object.keys(paymentErrors).length === 0;
+  const hasItems = products.length > 0 && total.productQuantity > 0;
+  const stepLabel =
+    step === 'contact'
+      ? 'Step 1 of 3: Contact & Shipping'
+      : step === 'payment'
+      ? 'Step 2 of 3: Payment'
+      : step === 'review'
+      ? 'Step 3 of 3: Review & Confirm'
+      : 'Checkout result';
+
+  useEffect(() => {
+    stepHeadingRef.current?.focus();
+  }, [step]);
+
+  const markTouched = (field: string) => {
+    setTouchedFields((previous) => ({ ...previous, [field]: true }));
+  };
+
+  const visibleContactError = (field: string): string | undefined => {
+    if (!hasAttemptedContact && !touchedFields[field]) return undefined;
+    return contactErrors[field];
+  };
+
+  const visiblePaymentError = (field: string): string | undefined => {
+    if (!hasAttemptedPayment && !touchedFields[field]) return undefined;
+    return paymentErrors[field];
+  };
+
+  const focusFirstInvalidField = (errors: Record<string, string>) => {
+    const firstInvalidField = Object.keys(errors)[0];
+    if (firstInvalidField) {
+      document.getElementById(`checkout-${firstInvalidField}`)?.focus();
+    }
+  };
 
   const goNext = () => {
-    if (step === 'contact' && canProceedContact) setStep('payment');
-    else if (step === 'payment' && canProceedPayment) setStep('review');
+    if (!hasItems) return;
+
+    if (step === 'contact') {
+      setHasAttemptedContact(true);
+      if (Object.keys(contactErrors).length) {
+        focusFirstInvalidField(contactErrors);
+        return;
+      }
+      setStep('payment');
+    } else if (step === 'payment') {
+      setHasAttemptedPayment(true);
+      if (Object.keys(paymentErrors).length) {
+        focusFirstInvalidField(paymentErrors);
+        return;
+      }
+      setStep('review');
+    }
+  };
+
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    goNext();
+  };
+
+  const handlePaymentSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    goNext();
   };
 
   const goBack = () => {
     if (step === 'payment') setStep('contact');
     else if (step === 'review') setStep('payment');
-    else if (step === 'result') setStep('review');
   };
 
-  const submit = async () => {
-    if (isSubmitting) return;
-    setIsSubmitting(true);
+  const returnToReview = () => {
+    setResult({ status: 'idle' });
+    submitLock.current = false;
+    setStep('review');
+  };
 
-    try {
-      const simulation: PaymentSimulationResult = simulatePayment(
-        payment.cardNumber
-      );
+  const submit = () => {
+    if (submitLock.current || !hasItems) return;
 
-      if (simulation.status === 'approved') {
-        const orderRef = generateOrderRef();
-        onApprovedClearCart();
-        setResult({ status: 'approved', orderRef });
-        setStep('result');
-      } else {
-        setResult({ status: 'declined', message: simulation.message });
-        setStep('result');
-      }
-    } finally {
-      setIsSubmitting(false);
+    submitLock.current = true;
+    const order: OrderSnapshot = {
+      products: products.map((product) => ({
+        ...product,
+        availableSizes: [...product.availableSizes],
+      })),
+      total: { ...total },
+    };
+    const simulation: PaymentSimulationResult = simulatePayment(
+      payment.cardNumber
+    );
+
+    if (simulation.status === 'approved') {
+      const orderRef = generateOrderRef();
+      onApprovedClearCart();
+      setPayment(initialPayment);
+      setResult({ status: 'approved', orderRef, order });
+    } else {
+      setResult({ status: 'declined', message: simulation.message, order });
     }
+    setStep('result');
   };
 
   const retry = () => {
     setResult({ status: 'idle' });
+    setHasAttemptedPayment(false);
+    submitLock.current = false;
     setStep('payment');
   };
 
-  // Minimal markup; styling can be refined if needed.
-  return (
-    <div aria-label="Checkout" style={{ padding: 16 }}>
-      <div aria-live="polite" style={{ minHeight: 20 }}>
-        {step !== 'result' ? null : result.status === 'declined' ? (
-          <span role="alert">Payment failed: {result.message}</span>
-        ) : result.status === 'approved' ? (
-          <span>Payment approved.</span>
-        ) : null}
-      </div>
+  const renderOrderSummary = (
+    summaryProducts = products,
+    summaryTotal = total
+  ) => <OrderSummary products={summaryProducts} total={summaryTotal} />;
 
-      <h2 style={{ marginTop: 0 }}>Checkout</h2>
-      <p style={{ marginTop: 0 }}>Order total: {currencyLabel}</p>
+  return (
+    <S.Flow>
+      <S.Heading>Checkout</S.Heading>
+      <S.Status aria-live="polite">{stepLabel}</S.Status>
+      {step !== 'result' && !hasItems ? (
+        <S.ErrorMessage role="alert">
+          Your cart is empty. Return to the cart to start again.
+        </S.ErrorMessage>
+      ) : null}
 
       {step === 'contact' ? (
         <section>
-          <h3>Contact & Shipping</h3>
-
-          <label>
-            Email
-            <input
+          <S.StepHeading ref={stepHeadingRef} tabIndex={-1}>
+            Contact &amp; Shipping
+          </S.StepHeading>
+          {renderOrderSummary()}
+          <S.Form noValidate onSubmit={handleContactSubmit}>
+            <InputField
+              id="checkout-email"
+              label="Email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
               value={contactShipping.email}
-              onChange={(e) =>
-                setContactShipping((s) => ({ ...s, email: e.target.value }))
+              error={visibleContactError('email')}
+              onBlur={() => markTouched('email')}
+              onChange={(email) =>
+                setContactShipping((details) => ({ ...details, email }))
               }
             />
-          </label>
-          {contactErrors.email ? (
-            <div role="alert">{contactErrors.email}</div>
-          ) : null}
-
-          <label>
-            First name
-            <input
+            <InputField
+              id="checkout-firstName"
+              label="First name"
+              autoComplete="given-name"
               value={contactShipping.firstName}
-              onChange={(e) =>
-                setContactShipping((s) => ({ ...s, firstName: e.target.value }))
+              error={visibleContactError('firstName')}
+              onBlur={() => markTouched('firstName')}
+              onChange={(firstName) =>
+                setContactShipping((details) => ({ ...details, firstName }))
               }
             />
-          </label>
-          {contactErrors.firstName ? (
-            <div role="alert">{contactErrors.firstName}</div>
-          ) : null}
-
-          <label>
-            Last name
-            <input
+            <InputField
+              id="checkout-lastName"
+              label="Last name"
+              autoComplete="family-name"
               value={contactShipping.lastName}
-              onChange={(e) =>
-                setContactShipping((s) => ({ ...s, lastName: e.target.value }))
+              error={visibleContactError('lastName')}
+              onBlur={() => markTouched('lastName')}
+              onChange={(lastName) =>
+                setContactShipping((details) => ({ ...details, lastName }))
               }
             />
-          </label>
-          {contactErrors.lastName ? (
-            <div role="alert">{contactErrors.lastName}</div>
-          ) : null}
-
-          <label>
-            Address
-            <input
+            <InputField
+              id="checkout-address1"
+              label="Address"
+              autoComplete="street-address"
               value={contactShipping.address1}
-              onChange={(e) =>
-                setContactShipping((s) => ({ ...s, address1: e.target.value }))
+              error={visibleContactError('address1')}
+              onBlur={() => markTouched('address1')}
+              onChange={(address1) =>
+                setContactShipping((details) => ({ ...details, address1 }))
               }
             />
-          </label>
-          {contactErrors.address1 ? (
-            <div role="alert">{contactErrors.address1}</div>
-          ) : null}
-
-          <label>
-            City
-            <input
+            <InputField
+              id="checkout-city"
+              label="City"
+              autoComplete="address-level2"
               value={contactShipping.city}
-              onChange={(e) =>
-                setContactShipping((s) => ({ ...s, city: e.target.value }))
+              error={visibleContactError('city')}
+              onBlur={() => markTouched('city')}
+              onChange={(city) =>
+                setContactShipping((details) => ({ ...details, city }))
               }
             />
-          </label>
-          {contactErrors.city ? (
-            <div role="alert">{contactErrors.city}</div>
-          ) : null}
-
-          <label>
-            Postal code
-            <input
+            <InputField
+              id="checkout-postalCode"
+              label="Postal code"
+              autoComplete="postal-code"
               value={contactShipping.postalCode}
-              onChange={(e) =>
-                setContactShipping((s) => ({
-                  ...s,
-                  postalCode: e.target.value,
-                }))
+              error={visibleContactError('postalCode')}
+              onBlur={() => markTouched('postalCode')}
+              onChange={(postalCode) =>
+                setContactShipping((details) => ({ ...details, postalCode }))
               }
             />
-          </label>
-          {contactErrors.postalCode ? (
-            <div role="alert">{contactErrors.postalCode}</div>
-          ) : null}
-
-          <label>
-            Country
-            <input
+            <InputField
+              id="checkout-country"
+              label="Country"
+              autoComplete="country-name"
               value={contactShipping.country}
-              onChange={(e) =>
-                setContactShipping((s) => ({ ...s, country: e.target.value }))
+              error={visibleContactError('country')}
+              onBlur={() => markTouched('country')}
+              onChange={(country) =>
+                setContactShipping((details) => ({ ...details, country }))
               }
             />
-          </label>
-          {contactErrors.country ? (
-            <div role="alert">{contactErrors.country}</div>
-          ) : null}
-
-          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-            <button onClick={goNext} disabled={!canProceedContact}>
-              Next
-            </button>
-          </div>
+            <S.Actions>
+              <S.Button type="submit">Next</S.Button>
+              <S.SecondaryButton type="button" onClick={onCancel}>
+                Back to cart
+              </S.SecondaryButton>
+            </S.Actions>
+          </S.Form>
         </section>
       ) : null}
 
       {step === 'payment' ? (
         <section>
-          <h3>Payment</h3>
-          <p>
-            This is a <strong>demo</strong> checkout. Use a dummy card number.
-          </p>
-
-          <label>
-            Card number
-            <input
+          <S.StepHeading ref={stepHeadingRef} tabIndex={-1}>
+            Payment
+          </S.StepHeading>
+          <S.Description>
+            Demo payment only. Use one of the four supported dummy card numbers;
+            no payment provider is contacted.
+          </S.Description>
+          <S.Form noValidate onSubmit={handlePaymentSubmit}>
+            <InputField
+              id="checkout-cardNumber"
+              label="Card number"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={19}
               value={payment.cardNumber}
-              inputMode="numeric"
-              autoComplete="cc-number"
-              onChange={(e) =>
-                setPayment((s) => ({ ...s, cardNumber: e.target.value }))
+              error={visiblePaymentError('cardNumber')}
+              onBlur={() => markTouched('cardNumber')}
+              onChange={(cardNumber) =>
+                setPayment((details) => ({ ...details, cardNumber }))
               }
             />
-          </label>
-          {paymentErrors.cardNumber ? (
-            <div role="alert">{paymentErrors.cardNumber}</div>
-          ) : null}
-
-          <label>
-            Expiry (MM/YY)
-            <input
+            <InputField
+              id="checkout-expiry"
+              label="Expiry (MM/YY)"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={7}
               value={payment.expiry}
-              inputMode="numeric"
-              autoComplete="cc-exp"
-              onChange={(e) =>
-                setPayment((s) => ({ ...s, expiry: e.target.value }))
+              error={visiblePaymentError('expiry')}
+              onBlur={() => markTouched('expiry')}
+              onChange={(expiry) =>
+                setPayment((details) => ({ ...details, expiry }))
               }
             />
-          </label>
-          {paymentErrors.expiry ? (
-            <div role="alert">{paymentErrors.expiry}</div>
-          ) : null}
-
-          <label>
-            CVV
-            <input
+            <InputField
+              id="checkout-cvv"
+              label="CVV"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={4}
               value={payment.cvv}
-              inputMode="numeric"
-              autoComplete="cc-csc"
-              onChange={(e) =>
-                setPayment((s) => ({ ...s, cvv: e.target.value }))
-              }
+              error={visiblePaymentError('cvv')}
+              onBlur={() => markTouched('cvv')}
+              onChange={(cvv) => setPayment((details) => ({ ...details, cvv }))}
             />
-          </label>
-          {paymentErrors.cvv ? (
-            <div role="alert">{paymentErrors.cvv}</div>
-          ) : null}
-
-          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-            <button onClick={goBack}>Back</button>
-            <button onClick={goNext} disabled={!canProceedPayment}>
-              Next
-            </button>
-          </div>
+            <S.Actions>
+              <S.SecondaryButton type="button" onClick={goBack}>
+                Back
+              </S.SecondaryButton>
+              <S.Button type="submit">Next</S.Button>
+              <S.SecondaryButton type="button" onClick={onCancel}>
+                Back to cart
+              </S.SecondaryButton>
+            </S.Actions>
+          </S.Form>
         </section>
       ) : null}
 
       {step === 'review' ? (
         <section>
-          <h3>Review & Confirm</h3>
-
+          <S.StepHeading ref={stepHeadingRef} tabIndex={-1}>
+            Review &amp; Confirm
+          </S.StepHeading>
           <div>
             <h4>Contact</h4>
             <div>{contactShipping.email}</div>
@@ -356,50 +500,64 @@ const CheckoutFlow = ({
             </div>
             <div>{contactShipping.country}</div>
           </div>
-
-          <div>
-            <h4>Items</h4>
-            <ul>
-              {products.map((p) => (
-                <li key={p.id}>
-                  {p.title} x {p.quantity}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-            <button onClick={goBack}>Back</button>
-            <button onClick={submit} disabled={isSubmitting}>
-              {isSubmitting ? 'Processing…' : 'Confirm payment'}
-            </button>
-          </div>
+          {renderOrderSummary()}
+          <S.Actions>
+            <S.SecondaryButton type="button" onClick={goBack}>
+              Back
+            </S.SecondaryButton>
+            <S.Button
+              type="button"
+              onClick={submit}
+              disabled={!hasItems || submitLock.current}
+            >
+              Confirm payment
+            </S.Button>
+            <S.SecondaryButton type="button" onClick={onCancel}>
+              Back to cart
+            </S.SecondaryButton>
+          </S.Actions>
         </section>
       ) : null}
 
       {step === 'result' ? (
         <section>
-          <h3>Result</h3>
-
+          <S.StepHeading ref={stepHeadingRef} tabIndex={-1}>
+            Result
+          </S.StepHeading>
           {result.status === 'approved' ? (
-            <div>
-              <p>
-                Order confirmed. Reference: <strong>{result.orderRef}</strong>
-              </p>
-              <p>Total: {currencyLabel}</p>
-            </div>
+            <>
+              <S.Status role="status" aria-live="polite">
+                Order confirmed. Reference: {result.orderRef}
+              </S.Status>
+              {renderOrderSummary(result.order.products, result.order.total)}
+              <S.Actions>
+                <S.Button type="button" onClick={onCancel}>
+                  Back to cart
+                </S.Button>
+              </S.Actions>
+            </>
           ) : result.status === 'declined' ? (
-            <div>
-              <p role="alert">Payment declined: {result.message}</p>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button onClick={goBack}>Back</button>
-                <button onClick={retry}>Retry payment</button>
-              </div>
-            </div>
+            <>
+              <S.ErrorMessage role="alert">
+                Payment declined: {result.message}
+              </S.ErrorMessage>
+              {renderOrderSummary(result.order.products, result.order.total)}
+              <S.Actions>
+                <S.SecondaryButton type="button" onClick={returnToReview}>
+                  Back
+                </S.SecondaryButton>
+                <S.Button type="button" onClick={retry}>
+                  Retry payment
+                </S.Button>
+                <S.SecondaryButton type="button" onClick={onCancel}>
+                  Back to cart
+                </S.SecondaryButton>
+              </S.Actions>
+            </>
           ) : null}
         </section>
       ) : null}
-    </div>
+    </S.Flow>
   );
 };
 

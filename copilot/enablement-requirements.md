@@ -3,6 +3,7 @@
 Traceability ID: **AISDLC-EPMCDMETST-73687-ENABLEMENT**
 
 ## 1. Purpose
+
 This repository will include a reusable set of **GitHub Copilot enablement assets** to support an **AI-assisted SDLC workflow** aligned with the capstone steps:
 
 1. Requirements
@@ -19,6 +20,7 @@ These assets must help contributors apply Copilot **efficiently** (only where it
 ## 2. In-scope
 
 ### 2.1 Repository folder structure for AI SDLC
+
 Add a dedicated structure to store reusable Copilot assets:
 
 - `.github/`
@@ -33,7 +35,9 @@ Add a dedicated structure to store reusable Copilot assets:
   - `mcp/` (MCP integration guidance; generic)
 
 ### 2.2 Copilot instructions
+
 Create `.github/copilot-instructions.md` including:
+
 - project conventions (TypeScript/React/CRA, Jest/RTL, ESLint/Prettier)
 - secure defaults (no secrets in logs, no sensitive storage)
 - minimal, reversible changes
@@ -41,7 +45,9 @@ Create `.github/copilot-instructions.md` including:
 - “approval gate” discipline
 
 ### 2.3 Reusable prompts
+
 Provide prompts aligned to each SDLC phase:
+
 - requirements prompt
 - architecture prompt
 - design review prompt
@@ -54,7 +60,9 @@ Provide prompts aligned to each SDLC phase:
 Prompts must be **portable** and avoid project-specific hallucinations.
 
 ### 2.4 Agents / role separation
+
 Provide agent prompt templates for:
+
 - Analyst
 - Architect
 - Developer
@@ -62,12 +70,15 @@ Provide agent prompt templates for:
 - Release/Docs
 
 Each agent prompt must:
+
 - specify outputs/artifacts
 - list questions to ask
 - include a gate approval checklist
 
 ### 2.5 Skills (playbooks)
+
 Create short “skills” documents for common workflows:
+
 - writing Gherkin AC
 - building multi-step forms safely
 - adding RTL tests for flows
@@ -75,39 +86,56 @@ Create short “skills” documents for common workflows:
 - PR preparation checklist
 
 ### 2.6 Templates
+
 Add:
+
 - `.github/pull_request_template.md` (with required sections: summary, rationale, testing evidence, risk, rollout/rollback, checklist)
 - `.github/ISSUE_TEMPLATE/feature_request.yml`
 - `.github/ISSUE_TEMPLATE/bug_report.yml`
 
 ### 2.7 Hooks (H1 policy)
+
 Implement actual hooks using **Husky + lint-staged**:
+
 - **pre-commit**: run Prettier + ESLint on staged files (fast)
 - **pre-push**: run test suite (and optionally build if desired)
 - CI remains the source of truth for full checks
 
 ## 3. Out of scope
+
 - Organization-specific MCP servers or proprietary tooling (we will only document how to wire them)
 - Automatic PR creation/merge bots (unless explicitly requested)
 
 ## 4. Acceptance criteria
-- [ ] Folder structure exists as defined in 2.1
-- [ ] Copilot instructions exist under `.github/`
-- [ ] At least 8 phase prompts exist and are discoverable
-- [ ] Agent templates exist for Analyst/Architect/Developer/QA/Release
-- [ ] At least 5 skills/playbooks exist
-- [ ] PR template and issue templates exist
-- [ ] Husky is installed and enabled; `pre-commit` and `pre-push` hooks are active
-- [ ] Hooks run successfully on a clean repo
-- [ ] Documentation exists explaining how to use the assets
+
+- [x] Folder structure exists as defined in 2.1
+- [x] Copilot instructions exist under `.github/`
+- [x] Eight native phase prompts exist under `.github/prompts/`
+- [x] Five native agent templates exist for Analyst/Architect/Developer/QA/Release Docs
+- [x] Five native skills/playbooks exist under `.github/skills/`
+- [x] PR template and issue templates exist
+- [x] Husky is installed and enabled; `pre-commit` and `pre-push` hooks are active
+- [x] Pre-commit staged-file checks and pre-push tests were run successfully; see `runtime-validation-report.md`
+- [x] `copilot/README.md` documents how to use native assets and reference material
+
+Browser E2E is separately required by REQ-018. Three approved user journeys
+were exercised manually in the integrated browser and are documented in
+`runtime-validation-report.md`. The repeatable Playwright suite/configuration
+remains missing because the exact recording specialist was unavailable; manual
+browser evidence does not replace that planned automation. The user explicitly
+accepted the manual evidence, waived the repeatable Playwright suite for this
+capstone, and approved proceeding to Phase 8 PR readiness. That waiver does not
+authorize PR creation.
 
 ## 5. Non-functional requirements
+
 - Assets must be readable, minimal, and consistent.
 - Prompts must prefer asking clarifying questions over assumptions.
 - Hooks must be fast enough for daily development.
 
 ## 6. Approval checklist (Enablement Gate A)
-- [ ] Folder structure meets expectations
-- [ ] Hook policy H1 implemented (pre-commit staged checks; pre-push tests)
-- [ ] Templates included
-- [ ] No org-specific MCP claims
+
+- [x] Folder structure meets expectations
+- [x] Hook policy H1 implemented (pre-commit staged checks; pre-push tests)
+- [x] Templates included
+- [x] MCP guidance is generic, credential-free, and separate from workspace config

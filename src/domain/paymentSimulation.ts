@@ -1,3 +1,5 @@
+import { normalizeCardNumber } from 'utils/checkoutValidators';
+
 export type PaymentDeclineReason =
   | 'card_declined'
   | 'insufficient_funds'
@@ -24,7 +26,7 @@ const CARD_EXPIRED = '4000000000000069';
 export const simulatePayment = (
   cardNumberRaw: string
 ): PaymentSimulationResult => {
-  const cardNumber = (cardNumberRaw ?? '').replace(/\s+/g, '');
+  const cardNumber = normalizeCardNumber(cardNumberRaw ?? '') ?? '';
 
   switch (cardNumber) {
     case CARD_APPROVED:

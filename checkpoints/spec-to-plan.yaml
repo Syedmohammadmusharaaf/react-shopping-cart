@@ -1,0 +1,273 @@
+# Spec-to-Plan Traceability Checkpoint
+metadata:
+  generated: '2026-12-02'
+  source_spec: 'requirements.md + copilot/enablement-requirements.md'
+  target_plan: 'impl-plan.md'
+
+summary:
+  total_requirements: 19
+  covered_requirements: 19
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: 'REQ-001'
+    req_description: 'Checkout entry and empty-cart prevention'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-5'
+      phase_name: 'Implementation'
+      items:
+        - item_id: '1.2'
+          description: 'Cart clearing API'
+        - item_id: '1.3'
+          description: 'Cart-drawer checkout lifecycle'
+    notes: ''
+  - req_id: 'REQ-002'
+    req_description: 'Step progression and in-memory state preservation'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-5'
+      phase_name: 'Implementation'
+      items:
+        - item_id: '1.3'
+          description: 'Cart-drawer checkout lifecycle'
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+    notes: ''
+  - req_id: 'REQ-003'
+    req_description: 'Contact and shipping details'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-5'
+      phase_name: 'Implementation'
+      items:
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+    notes: ''
+  - req_id: 'REQ-004'
+    req_description: 'Strict supported dummy-card allow-list'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-5'
+      phase_name: 'Implementation'
+      items:
+        - item_id: '1.1'
+          description: 'Strict demo-card validation and deterministic simulation'
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+    notes: ''
+  - req_id: 'REQ-005'
+    req_description: 'Accurate order summary and review'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-5'
+      phase_name: 'Implementation'
+      items:
+        - item_id: '1.3'
+          description: 'Cart-drawer checkout lifecycle'
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+    notes: ''
+  - req_id: 'REQ-006'
+    req_description: 'Deterministic approval and decline outcomes'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-5'
+      phase_name: 'Implementation'
+      items:
+        - item_id: '1.1'
+          description: 'Strict demo-card validation and deterministic simulation'
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+    notes: ''
+  - req_id: 'REQ-007'
+    req_description: 'Decline retry and cart-state behavior'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-5'
+      phase_name: 'Implementation'
+      items:
+        - item_id: '1.2'
+          description: 'Cart clearing API'
+        - item_id: '1.3'
+          description: 'Cart-drawer checkout lifecycle'
+    notes: ''
+  - req_id: 'REQ-008'
+    req_description: 'Payment-data privacy'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Implementation, review, and verification'
+      items:
+        - item_id: '1.1'
+          description: 'Strict demo-card validation and deterministic simulation'
+        - item_id: '1.5'
+          description: 'Feature and privacy test coverage'
+        - item_id: '3.1'
+          description: 'Independent review and scoped fixes'
+        - item_id: '4.2'
+          description: 'Run verification and capture evidence'
+    notes: ''
+  - req_id: 'REQ-009'
+    req_description: 'Accessible checkout and error states'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Implementation, review, and verification'
+      items:
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+        - item_id: '3.1'
+          description: 'Independent review and scoped fixes'
+        - item_id: '4.1'
+          description: 'Browser E2E and runtime/CI compatibility'
+    notes: ''
+  - req_id: 'REQ-010'
+    req_description: 'Responsive checkout UI'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Implementation and verification'
+      items:
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+        - item_id: '4.1'
+          description: 'Browser E2E and runtime/CI compatibility'
+    notes: ''
+  - req_id: 'REQ-011'
+    req_description: 'Maintainable and testable implementation'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Implementation, review, and verification'
+      items:
+        - item_id: '1.4'
+          description: 'Validation, review summary, and accessible checkout UX'
+        - item_id: '3.1'
+          description: 'Independent review and scoped fixes'
+        - item_id: '3.2'
+          description: 'Remediate accepted review findings'
+        - item_id: '4.2'
+          description: 'Run verification and capture evidence'
+    notes: ''
+  - req_id: 'REQ-012'
+    req_description: 'Tests, lint/build evidence, and README'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Implementation, verification, and PR readiness'
+      items:
+        - item_id: '1.6'
+          description: 'User-facing documentation'
+        - item_id: '4.1'
+          description: 'Browser E2E and runtime/CI compatibility'
+        - item_id: '4.2'
+          description: 'Run verification and capture evidence'
+        - item_id: '5.1'
+          description: 'Prepare the PR package'
+    notes: ''
+  - req_id: 'REQ-013'
+    req_description: 'Discoverable native Copilot instructions, prompts, agents, and skills'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Review and Copilot SDLC enablement'
+      items:
+        - item_id: '3.1'
+          description: 'Independent review and scoped fixes'
+        - item_id: '2.1'
+          description: 'Phase instructions and human approval ledger'
+        - item_id: '2.2'
+          description: 'Native Copilot prompts'
+        - item_id: '2.3'
+          description: 'Native Copilot agents and skills'
+    notes: ''
+  - req_id: 'REQ-014'
+    req_description: 'Explicit human approval at the end of each SDLC phase'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Review, enablement, and PR readiness'
+      items:
+        - item_id: '3.1'
+          description: 'Independent review and scoped fixes'
+        - item_id: '2.1'
+          description: 'Phase instructions and human approval ledger'
+        - item_id: '2.2'
+          description: 'Native Copilot prompts'
+        - item_id: '5.2'
+          description: 'Create the PR only after separate authorization'
+    notes: ''
+  - req_id: 'REQ-015'
+    req_description: 'H1 pre-commit staged checks and pre-push tests'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-7'
+      phase_name: 'Verification and Copilot SDLC enablement'
+      items:
+        - item_id: '2.4'
+          description: 'H1 hooks, GitHub templates, and MCP usage guidance'
+        - item_id: '4.1'
+          description: 'Browser E2E and runtime/CI compatibility'
+        - item_id: '4.2'
+          description: 'Run verification and capture evidence'
+    notes: ''
+  - req_id: 'REQ-016'
+    req_description: 'GitHub issue and PR templates with required evidence'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Copilot SDLC enablement and PR readiness'
+      items:
+        - item_id: '2.5'
+          description: 'H1 hooks, GitHub templates, and MCP usage guidance'
+        - item_id: '5.1'
+          description: 'Prepare the PR package'
+    notes: ''
+  - req_id: 'REQ-017'
+    req_description: 'Safe, accurate GitHub MCP usage guidance'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Cross-phase'
+      phase_name: 'Copilot SDLC enablement and PR readiness'
+      items:
+        - item_id: '2.5'
+          description: 'H1 hooks, GitHub templates, and MCP usage guidance'
+        - item_id: '5.2'
+          description: 'Create the PR only after separate authorization'
+    notes: ''
+  - req_id: 'REQ-018'
+    req_description: 'Supported browser E2E environment and CI alignment'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-7'
+      phase_name: 'Verification and Copilot SDLC enablement'
+      items:
+        - item_id: '4.1'
+          description: 'Browser E2E and runtime/CI compatibility'
+        - item_id: '4.2'
+          description: 'Run verification and capture evidence'
+    notes: ''
+  - req_id: 'REQ-019'
+    req_description: 'PR readiness with evidence and separate creation authorization'
+    priority: 'P1'
+    plan_mapping:
+      phase: 'Phase-8'
+      phase_name: 'Pull request readiness'
+      items:
+        - item_id: '5.1'
+          description: 'Prepare the PR package'
+        - item_id: '5.2'
+          description: 'Create the PR only after separate authorization'
+    notes: ''
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - 'Node 22/Playwright alignment was approved by the user on 2026-12-02.'
+    - 'Repository-wide lint baseline has 7 existing errors and 2 warnings; see impl-plan.md.'

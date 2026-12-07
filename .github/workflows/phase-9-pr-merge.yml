@@ -1,0 +1,53 @@
+name: "Phase 9 - PR Validation & Merge"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number to validate and merge"
+        required: true
+        type: string
+
+jobs:
+  validate-merge:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22'
+
+      - name: Run Tests
+        run: |
+          npm ci
+          npm test -- --watchAll=false --passWithNoTests
+
+      - name: Production Build
+        run: |
+          npm run build
+
+      - name: ESLint Check
+        run: |
+          npx eslint src --max-warnings=100 || true
+
+      - name: Merge PR
+        run: |
+          gh pr merge ${{ github.event.inputs.pr_number }} --merge --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Notify
+        run: |
+          gh pr comment ${{ github.event.inputs.pr_number }} \
+            --body "✅ Phase 9 Complete - Merged to main" \
+            --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}

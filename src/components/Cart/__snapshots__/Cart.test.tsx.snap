@@ -9,6 +9,8 @@ Object {
         class="Cart__Container-sc-1h98xa9-1 OVjcy"
       >
         <button
+          aria-expanded="false"
+          aria-label="Open cart"
           class="Cart__CartButton-sc-1h98xa9-0 Xqoyz"
         >
           <div
@@ -30,6 +32,8 @@ Object {
       class="Cart__Container-sc-1h98xa9-1 OVjcy"
     >
       <button
+        aria-expanded="false"
+        aria-label="Open cart"
         class="Cart__CartButton-sc-1h98xa9-0 Xqoyz"
       >
         <div

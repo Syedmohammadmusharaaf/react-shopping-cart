@@ -1,0 +1,265 @@
+{
+  "orchestration": {
+    "version": "1.0",
+    "description": "AI-SDLC Workflow Orchestration Configuration",
+    "workflow_name": "10-Phase Automated SDLC with HITL",
+
+    "approval_gates": {
+      "enabled": true,
+      "type": "interactive",
+      "timeout_seconds": 300,
+      "default_action": "ask"
+    },
+
+    "phases": [
+      {
+        "phase_number": 1,
+        "name": "Requirements Analysis",
+        "description": "Analyze user story and extract functional/non-functional requirements",
+        "executor": "ai-agent",
+        "executor_config": {
+          "agent_type": "copilot",
+          "prompt_file": ".github/prompts/01-requirements-analysis.prompt.md",
+          "timeout_minutes": 30
+        },
+        "inputs": ["user_story"],
+        "outputs": ["requirements.md"],
+        "approval_required": true,
+        "failure_handling": "halt_workflow",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 2,
+        "name": "Architecture Design",
+        "description": "Design system architecture and component structure",
+        "executor": "ai-agent",
+        "executor_config": {
+          "agent_type": "copilot",
+          "prompt_file": ".github/prompts/02-architecture-design.prompt.md",
+          "timeout_minutes": 30
+        },
+        "inputs": ["requirements.md"],
+        "outputs": ["architecture.md"],
+        "approval_required": true,
+        "failure_handling": "halt_workflow",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 3,
+        "name": "Design Review",
+        "description": "Review UI/UX and technical design",
+        "executor": "ai-agent",
+        "executor_config": {
+          "agent_type": "copilot",
+          "prompt_file": ".github/prompts/03-design-review.prompt.md",
+          "timeout_minutes": 20
+        },
+        "inputs": ["architecture.md"],
+        "outputs": ["design-review.md"],
+        "approval_required": true,
+        "failure_handling": "halt_workflow",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 4,
+        "name": "Implementation Planning",
+        "description": "Create detailed implementation plan and task breakdown",
+        "executor": "ai-agent",
+        "executor_config": {
+          "agent_type": "copilot",
+          "prompt_file": ".github/prompts/04-implementation-planning.prompt.md",
+          "timeout_minutes": 30
+        },
+        "inputs": ["requirements.md", "architecture.md", "design-review.md"],
+        "outputs": ["impl-plan.md"],
+        "approval_required": true,
+        "failure_handling": "halt_workflow",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 5,
+        "name": "Code Implementation",
+        "description": "Implement code with TDD methodology",
+        "executor": "ai-agent",
+        "executor_config": {
+          "agent_type": "copilot",
+          "prompt_file": ".github/prompts/05-code-implementation.prompt.md",
+          "timeout_minutes": 60,
+          "methodology": "test-driven-development"
+        },
+        "inputs": ["impl-plan.md"],
+        "outputs": ["src/", "tests/"],
+        "approval_required": true,
+        "failure_handling": "request_changes",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 6,
+        "name": "Code Review",
+        "description": "Automated code review and quality checks",
+        "executor": "ai-agent",
+        "executor_config": {
+          "agent_type": "copilot",
+          "prompt_file": ".github/prompts/06-code-review.prompt.md",
+          "timeout_minutes": 20,
+          "checks": ["lint", "security", "performance", "maintainability"]
+        },
+        "inputs": ["src/"],
+        "outputs": ["review-comments.md"],
+        "approval_required": true,
+        "failure_handling": "request_changes",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 7,
+        "name": "Verification & Testing",
+        "description": "Run tests and build verification",
+        "executor": "automated",
+        "executor_config": {
+          "type": "npm_scripts",
+          "commands": ["npm test", "npm run build"],
+          "timeout_minutes": 15
+        },
+        "inputs": ["src/", "tests/"],
+        "outputs": ["test-results.json", "build/"],
+        "approval_required": true,
+        "failure_handling": "halt_workflow",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 8,
+        "name": "PR Creation",
+        "description": "Create pull request with evidence",
+        "executor": "ai-agent",
+        "executor_config": {
+          "agent_type": "copilot",
+          "prompt_file": ".github/prompts/08-pr-creation.prompt.md",
+          "timeout_minutes": 10
+        },
+        "inputs": ["src/", "test-results.json"],
+        "outputs": ["pull_request_created"],
+        "approval_required": true,
+        "failure_handling": "halt_workflow",
+        "skip_allowed": false
+      },
+
+      {
+        "phase_number": 9,
+        "name": "PR Validation & Merge",
+        "description": "Validate PR and merge to main",
+        "executor": "automated",
+        "executor_config": {
+          "type": "shell_script",
+          "script": "scripts/phase-9-merge.sh",
+          "timeout_minutes": 10
+        },
+        "inputs": ["pull_request_number"],
+        "outputs": ["merged_to_main"],
+        "approval_required": true,
+        "failure_handling": "halt_workflow",
+        "skip_allowed": false,
+        "user_input_required": ["pr_number"]
+      },
+
+      {
+        "phase_number": 10,
+        "name": "Post-Merge Cleanup",
+        "description": "Remove temporary artifacts",
+        "executor": "automated",
+        "executor_config": {
+          "type": "shell_script",
+          "script": "scripts/phase-10-cleanup.sh",
+          "timeout_minutes": 10,
+          "cleanup_options": ["--artifacts", "--modernize"]
+        },
+        "inputs": ["artifacts_to_clean"],
+        "outputs": ["cleanup_committed"],
+        "approval_required": true,
+        "failure_handling": "allow_retry",
+        "skip_allowed": true,
+        "user_input_required": ["cleanup_selection"]
+      }
+    ],
+
+    "workflow_state": {
+      "file": ".sdlc-workflow/workflow-state.json",
+      "track": true,
+      "persist": true,
+      "log_file": ".sdlc-workflow/orchestration.log"
+    },
+
+    "notifications": {
+      "enabled": true,
+      "channels": ["console", "file"],
+      "events": [
+        "phase_started",
+        "phase_completed",
+        "phase_failed",
+        "approval_required",
+        "approval_given",
+        "approval_rejected",
+        "workflow_completed",
+        "workflow_failed"
+      ]
+    },
+
+    "error_handling": {
+      "on_phase_failure": "halt_workflow",
+      "on_approval_rejection": "halt_workflow",
+      "on_timeout": "escalate_to_user",
+      "retry_policy": {
+        "max_retries": 2,
+        "retry_delay_seconds": 60
+      }
+    },
+
+    "performance": {
+      "target_duration_minutes": 130,
+      "phase_durations": {
+        "1": 30,
+        "2": 30,
+        "3": 20,
+        "4": 30,
+        "5": 60,
+        "6": 20,
+        "7": 15,
+        "8": 10,
+        "9": 10,
+        "10": 10
+      }
+    },
+
+    "quality_gates": {
+      "enabled": true,
+      "gates": [
+        {
+          "gate_id": "requirements_quality",
+          "phase": 1,
+          "checks": ["completeness", "clarity", "testability"]
+        },
+        {
+          "gate_id": "architecture_quality",
+          "phase": 2,
+          "checks": ["feasibility", "scalability", "maintainability"]
+        },
+        {
+          "gate_id": "code_quality",
+          "phase": 6,
+          "checks": ["lint", "security", "performance", "coverage"]
+        },
+        {
+          "gate_id": "build_quality",
+          "phase": 7,
+          "checks": ["tests_pass", "build_succeeds", "no_errors"]
+        }
+      ]
+    }
+  }
+}
